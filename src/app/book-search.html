@@ -1,0 +1,77 @@
+<div class="discovery-hero">
+  <img class="hero-photo" src="/images/library-hero.jpg" alt="" fetchpriority="high" width="1672" height="941">
+  <div class="hero-shade"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow"><span></span> A LIBRARY FOR CURIOUS READERS</p>
+    <h1>Somewhere on these shelves,<br><em>your next chapter awaits.</em></h1>
+    <p class="hero-description">A new skill. A fresh perspective. Tell us what you’re curious about, and find a real book to take you there.</p>
+    @if (enabled()) {
+      <div class="discovery-layout">
+        <div class="search-workspace">
+          <form class="discovery-form" (ngSubmit)="search()">
+            <div class="discovery-input" [class.is-pending]="pending()">
+              <svg class="search-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              <input #requestInput id="book-request" name="request" [(ngModel)]="query" minlength="3" maxlength="500" required
+                placeholder="What would you love to learn?" aria-label="What would you like to read?" aria-describedby="book-search-hint" [readonly]="pending()">
+              <button class="discover-button" type="submit" [disabled]="pending() || !canSearch() || query.trim().length < 3" [attr.aria-label]="pending() ? 'Finding your books' : 'Find my books'" title="Find my books" [attr.aria-busy]="pending()">
+                @if (pending()) {<span class="search-spinner" aria-hidden="true"></span>}
+                @else {<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>}
+              </button>
+            </div>
+            <p id="book-search-hint" class="input-hint">Describe a topic, a goal, or the kind of book you have in mind. Result history is kept for 30 days for feedback.</p>
+          </form>
+          <div class="prompt-suggestions" aria-label="Suggested book requests">
+            <div class="suggestion-heading"><span>Try a starting point</span><span>Edit it to make it yours</span></div>
+            @for (prompt of prompts; track prompt.label) {
+              <button type="button" (click)="choosePrompt(prompt.query, requestInput)" [disabled]="pending()">
+                <span class="suggestion-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg></span>
+                <span class="suggestion-copy"><strong>{{ prompt.label }}</strong><span>{{ prompt.query }}</span></span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+            }
+          </div>
+          @if (!session().authenticated) {
+            <details id="reader-access" class="reader-login"><summary>Sign in to use AI discovery <span aria-hidden="true">↗</span></summary>
+              <p>Have a reader invitation? Sign in below. You can always browse the shelves without an account.</p>
+              <form (ngSubmit)="login()">
+                <label for="reader-email">Email<input id="reader-email" name="email" type="email" [(ngModel)]="email" autocomplete="username" required maxlength="254"></label>
+                <label for="reader-password">Password<input id="reader-password" name="password" type="password" [(ngModel)]="password" autocomplete="current-password" required maxlength="256"></label>
+                <button class="login-button" type="submit" [disabled]="pending()">Sign in</button>
+              </form>
+            </details>
+          }
+        </div>
+        @if (session().authenticated) {
+          @if (session().quota; as quota) {
+            <app-discovery-quota [quota]="quota" />
+          }
+        }
+      </div>
+      <p class="search-status" role="status" aria-live="polite">{{ message() }} @if (retryAt()) {<span>Try again after {{ retryLabel() }}.</span>}</p>
+    } @else {<a class="browse-link" href="#shelves">Explore the shelves <span aria-hidden="true">↓</span></a>}
+  </div>
+</div>
+@if (results().length) {
+  <div class="discovery-results" aria-label="Closest books in the catalog">
+    <div class="results-heading"><div><p class="eyebrow">A SHELF JUST FOR THIS MOMENT</p><h2>Your next chapter</h2></div><span>{{ results().length }} books to explore</span></div>
+    <p class="result-context">For “{{ searchedFor() }}”</p>
+    <div class="match-grid">
+      @for (book of results(); track book.slug; let i = $index) {
+        <article class="match-card" [class.first-match]="i === 0">
+          <a class="match-cover" [routerLink]="['/books',book.slug]" tabindex="-1" aria-hidden="true">
+            @if (book.coverUrl) {<img [src]="book.coverUrl" alt="" loading="lazy" referrerpolicy="no-referrer" (error)="book.coverUrl = null">} @else {<span class="cover-fallback">{{ book.title }}</span>}
+          </a>
+          <div class="match-body"><p class="match-rank">{{ i === 0 ? 'YOUR CLOSEST MATCH' : 'ALSO ON YOUR SHELF' }} <span>0{{ i + 1 }}</span></p>
+            <h3><a [routerLink]="['/books',book.slug]">{{ book.title }}</a></h3><p class="match-author">{{ book.author }}</p><p class="match-description">{{ book.description }}</p>
+            <div class="match-bottom"><div class="match-topics">@for (topic of book.subjects.slice(0,2); track $index) {<span>{{ topic }}</span>}</div><a [routerLink]="['/books',book.slug]" [attr.aria-label]="'Explore ' + book.title">Explore <span aria-hidden="true">↗</span></a></div>
+            @if (searchId(); as id) {<app-recommendation-feedback [searchId]="id" [bookSlug]="book.slug" [bookTitle]="book.title" />}
+          </div>
+        </article>
+      }
+    </div>
+    <p class="result-note">Matched by meaning. We only show close matches, not a fixed number of books.
+      @if (searchedCoverage(); as coverage) {<span> Searched {{ coverage.indexed }} of {{ coverage.total }} catalog books.@if (coverage.indexed < coverage.total) { More books are awaiting indexing.}</span>}
+    </p>
+    @if (searchId()) {<p class="result-note">“Helpful” and “Not a fit” save your feedback with this search. Feedback never uses a discovery or calls an AI model.</p>}
+  </div>
+}

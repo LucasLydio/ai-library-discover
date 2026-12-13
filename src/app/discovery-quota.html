@@ -1,0 +1,8 @@
+<aside class="quota-card quota-summary" [class.quota-low]="quota().remaining <= 2" [class.quota-empty]="quota().remaining === 0" aria-label="Your discovery allowance">
+              <p class="quota-eyebrow"><span class="quota-dot"></span> YOUR DAILY DISCOVERIES</p>
+              <div class="quota-label"><strong><span class="quota-number">{{ quota().remaining }}</span> <span class="quota-total">of {{ quota().limit }}</span></strong><span>discoveries left today</span></div>
+              <progress [value]="quota().remaining" [max]="quota().limit" aria-label="Daily discoveries remaining" [attr.aria-valuetext]="quota().remaining + ' of ' + quota().limit + ' discoveries left'"></progress>
+              <span class="quota-reset">Resets at {{ resetLabel() }}</span>
+              <p class="quota-tip">One search, one discovery.<br>Trying suggestions is always free.</p>
+              @if (!quota().sharedAvailable) {<span class="shared-limit">The library’s shared daily allowance is paused until reset.</span>}
+            </aside>

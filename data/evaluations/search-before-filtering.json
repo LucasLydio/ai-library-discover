@@ -1,0 +1,732 @@
+{
+  "model": "text-embedding-3-small",
+  "paidCalls": 10,
+  "results": [
+    {
+      "id": "ai-user-report",
+      "query": "i wanna know more about AI",
+      "expectedIds": [
+        "ai-foundations-computational-agents-3",
+        "deep-learning-goodfellow",
+        "hands-on-machine-learning-3",
+        "interpretable-machine-learning",
+        "dive-into-deep-learning",
+        "otl-1516"
+      ],
+      "status": "ok",
+      "matches": [
+        {
+          "title": "Artificial Intelligence: Foundations of Computational Agents (Third Edition)",
+          "sourceId": "ai-foundations-computational-agents-3",
+          "similarity": 0.4504,
+          "expected": true
+        },
+        {
+          "title": "Deep Learning",
+          "sourceId": "deep-learning-goodfellow",
+          "similarity": 0.3639,
+          "expected": true
+        },
+        {
+          "title": "Interpretable Machine Learning",
+          "sourceId": "interpretable-machine-learning",
+          "similarity": 0.3454,
+          "expected": true
+        },
+        {
+          "title": "Dive into Deep Learning",
+          "sourceId": "dive-into-deep-learning",
+          "similarity": 0.3351,
+          "expected": true
+        },
+        {
+          "title": "Introduction to Autonomous Robots",
+          "sourceId": "otl-316",
+          "similarity": 0.3349,
+          "expected": false
+        },
+        {
+          "title": "The Shallow and the Deep: A biased introduction to neural networks and old school machine learning",
+          "sourceId": "otl-1516",
+          "similarity": 0.3152,
+          "expected": true
+        },
+        {
+          "title": "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow (Third Edition)",
+          "sourceId": "hands-on-machine-learning-3",
+          "similarity": 0.3024,
+          "expected": true
+        },
+        {
+          "title": "Web Accessibility for Developers",
+          "sourceId": "otl-678",
+          "similarity": 0.3001,
+          "expected": false
+        },
+        {
+          "title": "Data Structures, Algorithms, and the Wisdom to Know the Difference",
+          "sourceId": "otl-2145",
+          "similarity": 0.2886,
+          "expected": false
+        },
+        {
+          "title": "Implementing a One Address CPU in Logisim",
+          "sourceId": "otl-593",
+          "similarity": 0.2828,
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "ai-overview",
+      "query": "Recommend books about artificial intelligence and machine learning",
+      "expectedIds": [
+        "ai-foundations-computational-agents-3",
+        "deep-learning-goodfellow",
+        "hands-on-machine-learning-3",
+        "interpretable-machine-learning",
+        "dive-into-deep-learning",
+        "otl-1516"
+      ],
+      "status": "ok",
+      "matches": [
+        {
+          "title": "Artificial Intelligence: Foundations of Computational Agents (Third Edition)",
+          "sourceId": "ai-foundations-computational-agents-3",
+          "similarity": 0.5449,
+          "expected": true
+        },
+        {
+          "title": "Dive into Deep Learning",
+          "sourceId": "dive-into-deep-learning",
+          "similarity": 0.5097,
+          "expected": true
+        },
+        {
+          "title": "The Shallow and the Deep: A biased introduction to neural networks and old school machine learning",
+          "sourceId": "otl-1516",
+          "similarity": 0.4919,
+          "expected": true
+        },
+        {
+          "title": "Deep Learning",
+          "sourceId": "deep-learning-goodfellow",
+          "similarity": 0.4906,
+          "expected": true
+        },
+        {
+          "title": "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow (Third Edition)",
+          "sourceId": "hands-on-machine-learning-3",
+          "similarity": 0.4818,
+          "expected": true
+        },
+        {
+          "title": "Interpretable Machine Learning",
+          "sourceId": "interpretable-machine-learning",
+          "similarity": 0.4759,
+          "expected": true
+        },
+        {
+          "title": "Introduction to Autonomous Robots",
+          "sourceId": "otl-316",
+          "similarity": 0.4441,
+          "expected": false
+        },
+        {
+          "title": "Think Data Structures: Algorithms and Information Retrieval in Java",
+          "sourceId": "otl-621",
+          "similarity": 0.4221,
+          "expected": false
+        },
+        {
+          "title": "Introduction to Data Science Using Python",
+          "sourceId": "otl-1689",
+          "similarity": 0.4186,
+          "expected": false
+        },
+        {
+          "title": "Think Complexity: Exploring Complexity Science with Python",
+          "sourceId": "otl-289",
+          "similarity": 0.3902,
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "design-patterns",
+      "query": "I want to learn software design patterns and object-oriented design",
+      "expectedIds": [
+        "gof-design-patterns",
+        "game-programming-patterns",
+        "head-first-design-patterns-2",
+        "learning-js-design-patterns-2",
+        "otl-618",
+        "otl-842"
+      ],
+      "status": "ok",
+      "matches": [
+        {
+          "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+          "sourceId": "gof-design-patterns",
+          "similarity": 0.5818,
+          "expected": true
+        },
+        {
+          "title": "Head First Design Patterns (Second Edition)",
+          "sourceId": "head-first-design-patterns-2",
+          "similarity": 0.5641,
+          "expected": true
+        },
+        {
+          "title": "Learning JavaScript Design Patterns (Second Edition)",
+          "sourceId": "learning-js-design-patterns-2",
+          "similarity": 0.5437,
+          "expected": true
+        },
+        {
+          "title": "Blueprints: Creating, Describing, and Implementing Designs for Larger-scale Software Projects",
+          "sourceId": "otl-842",
+          "similarity": 0.5312,
+          "expected": true
+        },
+        {
+          "title": "Object-Oriented Reengineering Patterns",
+          "sourceId": "otl-618",
+          "similarity": 0.517,
+          "expected": true
+        },
+        {
+          "title": "Game Programming Patterns",
+          "sourceId": "game-programming-patterns",
+          "similarity": 0.5023,
+          "expected": true
+        },
+        {
+          "title": "Patterns for Beginning Programmers",
+          "sourceId": "otl-1167",
+          "similarity": 0.4965,
+          "expected": false
+        },
+        {
+          "title": "Java, Java, Java: Object-Oriented Problem Solving",
+          "sourceId": "otl-218",
+          "similarity": 0.4373,
+          "expected": false
+        },
+        {
+          "title": "Clean Architecture: A Craftsman's Guide to Software Structure and Design",
+          "sourceId": "clean-architecture-martin",
+          "similarity": 0.4369,
+          "expected": false
+        },
+        {
+          "title": "Refactoring: Improving the Design of Existing Code (Second Edition)",
+          "sourceId": "refactoring-fowler-2",
+          "similarity": 0.4156,
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "clean-code",
+      "query": "How can I write clean maintainable code and refactor legacy software?",
+      "expectedIds": [
+        "clean-code-martin",
+        "clean-architecture-martin",
+        "refactoring-fowler-2",
+        "working-effectively-legacy-code",
+        "otl-618"
+      ],
+      "status": "ok",
+      "matches": [
+        {
+          "title": "Working Effectively with Legacy Code",
+          "sourceId": "working-effectively-legacy-code",
+          "similarity": 0.5317,
+          "expected": true
+        },
+        {
+          "title": "Object-Oriented Reengineering Patterns",
+          "sourceId": "otl-618",
+          "similarity": 0.4809,
+          "expected": true
+        },
+        {
+          "title": "Refactoring: Improving the Design of Existing Code (Second Edition)",
+          "sourceId": "refactoring-fowler-2",
+          "similarity": 0.4567,
+          "expected": true
+        },
+        {
+          "title": "Clean Code: A Handbook of Agile Software Craftsmanship",
+          "sourceId": "clean-code-martin",
+          "similarity": 0.4534,
+          "expected": true
+        },
+        {
+          "title": "Clean Architecture: A Craftsman's Guide to Software Structure and Design",
+          "sourceId": "clean-architecture-martin",
+          "similarity": 0.441,
+          "expected": true
+        },
+        {
+          "title": "Blueprints: Creating, Describing, and Implementing Designs for Larger-scale Software Projects",
+          "sourceId": "otl-842",
+          "similarity": 0.3362,
+          "expected": false
+        },
+        {
+          "title": "Programming Persistent Memory: A Comprehensive Guide for Developers",
+          "sourceId": "otl-1372",
+          "similarity": 0.3225,
+          "expected": false
+        },
+        {
+          "title": "Building User Interfaces for Modern Web Applications: React Programming",
+          "sourceId": "otl-1656",
+          "similarity": 0.3001,
+          "expected": false
+        },
+        {
+          "title": "Programming Fundamentals - A Modular Structured Approach using C++",
+          "sourceId": "otl-144",
+          "similarity": 0.2947,
+          "expected": false
+        },
+        {
+          "title": "Game Programming Patterns",
+          "sourceId": "game-programming-patterns",
+          "similarity": 0.2945,
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "entrepreneurship",
+      "query": "I want to start a business and validate my startup idea",
+      "expectedIds": [
+        "lean-startup-ries",
+        "zero-to-one",
+        "entrepreneurship-innovation-toolkit"
+      ],
+      "status": "ok",
+      "matches": [
+        {
+          "title": "Entrepreneurship and Innovation Toolkit",
+          "sourceId": "entrepreneurship-innovation-toolkit",
+          "similarity": 0.4101,
+          "expected": true
+        },
+        {
+          "title": "The Lean Startup",
+          "sourceId": "lean-startup-ries",
+          "similarity": 0.4019,
+          "expected": true
+        },
+        {
+          "title": "Zero to One",
+          "sourceId": "zero-to-one",
+          "similarity": 0.3623,
+          "expected": true
+        },
+        {
+          "title": "Producing Open Source Software: How to Run a Successful Free Software Project",
+          "sourceId": "otl-1381",
+          "similarity": 0.1804,
+          "expected": false
+        },
+        {
+          "title": "Physical Modeling in MATLAB",
+          "sourceId": "otl-82",
+          "similarity": 0.1707,
+          "expected": false
+        },
+        {
+          "title": "Building User Interfaces for Modern Web Applications: React Programming",
+          "sourceId": "otl-1656",
+          "similarity": 0.1641,
+          "expected": false
+        },
+        {
+          "title": "Professional Web Accessibility Auditing Made Easy",
+          "sourceId": "otl-680",
+          "similarity": 0.1581,
+          "expected": false
+        },
+        {
+          "title": "Mastering Enterprise Networks",
+          "sourceId": "otl-1694",
+          "similarity": 0.1512,
+          "expected": false
+        },
+        {
+          "title": "Operating Systems and Infrastructure in Data Science",
+          "sourceId": "otl-1837",
+          "similarity": 0.1485,
+          "expected": false
+        },
+        {
+          "title": "The Missing Link: An Introduction to Web Development and Programming",
+          "sourceId": "otl-203",
+          "similarity": 0.1415,
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "python-automation",
+      "query": "I want a beginner-friendly book about automating everyday tasks with Python",
+      "expectedIds": [
+        "automate-boring-stuff-v3",
+        "otl-336",
+        "otl-581",
+        "think-python-v3",
+        "otl-1879"
+      ],
+      "status": "ok",
+      "matches": [
+        {
+          "title": "Automate the Boring Stuff with Python (Third Edition)",
+          "sourceId": "automate-boring-stuff-v3",
+          "similarity": 0.6209,
+          "expected": true
+        },
+        {
+          "title": "Python for Everybody: Exploring Data Using Python 3",
+          "sourceId": "otl-336",
+          "similarity": 0.4751,
+          "expected": true
+        },
+        {
+          "title": "Introduction to Data Science Using Python",
+          "sourceId": "otl-1689",
+          "similarity": 0.4491,
+          "expected": false
+        },
+        {
+          "title": "Think Python (Third Edition)",
+          "sourceId": "think-python-v3",
+          "similarity": 0.4329,
+          "expected": true
+        },
+        {
+          "title": "A Byte of Python",
+          "sourceId": "otl-581",
+          "similarity": 0.4249,
+          "expected": true
+        },
+        {
+          "title": "Think Complexity: Exploring Complexity Science with Python",
+          "sourceId": "otl-289",
+          "similarity": 0.4118,
+          "expected": false
+        },
+        {
+          "title": "Introduction to Computer Programming with Python",
+          "sourceId": "otl-1879",
+          "similarity": 0.4111,
+          "expected": true
+        },
+        {
+          "title": "Making Games with Python & Pygame",
+          "sourceId": "otl-677",
+          "similarity": 0.4008,
+          "expected": false
+        },
+        {
+          "title": "Programming for Computations - Python: A Gentle Introduction to Numerical Simulations with Python 3.6",
+          "sourceId": "otl-2131",
+          "similarity": 0.3915,
+          "expected": false
+        },
+        {
+          "title": "Think DSP: Digital Signal Processing in Python",
+          "sourceId": "otl-290",
+          "similarity": 0.3886,
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "git",
+      "query": "I want to learn Git branching and collaborate with a team",
+      "expectedIds": [
+        "pro-git-v2"
+      ],
+      "status": "ok",
+      "matches": [
+        {
+          "title": "Pro Git (Second Edition)",
+          "sourceId": "pro-git-v2",
+          "similarity": 0.5069,
+          "expected": true
+        },
+        {
+          "title": "The Missing Link: An Introduction to Web Development and Programming",
+          "sourceId": "otl-203",
+          "similarity": 0.2529,
+          "expected": false
+        },
+        {
+          "title": "Working Effectively with Legacy Code",
+          "sourceId": "working-effectively-legacy-code",
+          "similarity": 0.244,
+          "expected": false
+        },
+        {
+          "title": "Producing Open Source Software: How to Run a Successful Free Software Project",
+          "sourceId": "otl-1381",
+          "similarity": 0.2357,
+          "expected": false
+        },
+        {
+          "title": "Building User Interfaces for Modern Web Applications: React Programming",
+          "sourceId": "otl-1656",
+          "similarity": 0.2343,
+          "expected": false
+        },
+        {
+          "title": "Blueprints: Creating, Describing, and Implementing Designs for Larger-scale Software Projects",
+          "sourceId": "otl-842",
+          "similarity": 0.2339,
+          "expected": false
+        },
+        {
+          "title": "Refactoring: Improving the Design of Existing Code (Second Edition)",
+          "sourceId": "refactoring-fowler-2",
+          "similarity": 0.2211,
+          "expected": false
+        },
+        {
+          "title": "Operating Systems and Infrastructure in Data Science",
+          "sourceId": "otl-1837",
+          "similarity": 0.2199,
+          "expected": false
+        },
+        {
+          "title": "Handbook of Software Engineering Methods",
+          "sourceId": "otl-1557",
+          "similarity": 0.2196,
+          "expected": false
+        },
+        {
+          "title": "Clean Code: A Handbook of Agile Software Craftsmanship",
+          "sourceId": "clean-code-martin",
+          "similarity": 0.2186,
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "networking",
+      "query": "I want to understand computer networks and internet protocols",
+      "expectedIds": [
+        "otl-352",
+        "otl-353",
+        "otl-771",
+        "otl-1694"
+      ],
+      "status": "ok",
+      "matches": [
+        {
+          "title": "Computer Networking : Principles, Protocols and Practice",
+          "sourceId": "otl-352",
+          "similarity": 0.5404,
+          "expected": true
+        },
+        {
+          "title": "An Introduction to Computer Networks",
+          "sourceId": "otl-353",
+          "similarity": 0.5012,
+          "expected": true
+        },
+        {
+          "title": "Computer Networks: A Systems Approach",
+          "sourceId": "otl-771",
+          "similarity": 0.4681,
+          "expected": true
+        },
+        {
+          "title": "Mastering Enterprise Networks",
+          "sourceId": "otl-1694",
+          "similarity": 0.3925,
+          "expected": true
+        },
+        {
+          "title": "Operating Systems and Middleware: Supporting Controlled Interaction",
+          "sourceId": "otl-161",
+          "similarity": 0.3867,
+          "expected": false
+        },
+        {
+          "title": "Implementing a One Address CPU in Logisim",
+          "sourceId": "otl-593",
+          "similarity": 0.3676,
+          "expected": false
+        },
+        {
+          "title": "Digital Circuit Projects: An Overview of Digital Circuits Through Implementing Integrated Circuits",
+          "sourceId": "otl-231",
+          "similarity": 0.3641,
+          "expected": false
+        },
+        {
+          "title": "Data Structures, Algorithms, and the Wisdom to Know the Difference",
+          "sourceId": "otl-2145",
+          "similarity": 0.3563,
+          "expected": false
+        },
+        {
+          "title": "Programming Languages: Application and Interpretation",
+          "sourceId": "otl-35",
+          "similarity": 0.3272,
+          "expected": false
+        },
+        {
+          "title": "Operating Systems: Three Easy Pieces",
+          "sourceId": "ostep-v110",
+          "similarity": 0.3264,
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "outside-catalog-cooking",
+      "query": "I want sourdough bread baking recipes for my kitchen",
+      "expectedIds": [],
+      "expectEmpty": true,
+      "status": "ok",
+      "matches": [
+        {
+          "title": "Squeak by Example",
+          "sourceId": "otl-313",
+          "similarity": 0.2022,
+          "expected": false
+        },
+        {
+          "title": "Producing Open Source Software: How to Run a Successful Free Software Project",
+          "sourceId": "otl-1381",
+          "similarity": 0.1668,
+          "expected": false
+        },
+        {
+          "title": "Automate the Boring Stuff with Python (Third Edition)",
+          "sourceId": "automate-boring-stuff-v3",
+          "similarity": 0.1493,
+          "expected": false
+        },
+        {
+          "title": "The Rust Programming Language",
+          "sourceId": "rust-book-current",
+          "similarity": 0.1432,
+          "expected": false
+        },
+        {
+          "title": "Computer Networking : Principles, Protocols and Practice",
+          "sourceId": "otl-352",
+          "similarity": 0.1419,
+          "expected": false
+        },
+        {
+          "title": "Deep into Pharo",
+          "sourceId": "otl-315",
+          "similarity": 0.1391,
+          "expected": false
+        },
+        {
+          "title": "Blueprints: Creating, Describing, and Implementing Designs for Larger-scale Software Projects",
+          "sourceId": "otl-842",
+          "similarity": 0.1348,
+          "expected": false
+        },
+        {
+          "title": "Entrepreneurship and Innovation Toolkit",
+          "sourceId": "entrepreneurship-innovation-toolkit",
+          "similarity": 0.1313,
+          "expected": false
+        },
+        {
+          "title": "Pharo by Example 5.0",
+          "sourceId": "otl-314",
+          "similarity": 0.1306,
+          "expected": false
+        },
+        {
+          "title": "Eloquent JavaScript (Fourth Edition)",
+          "sourceId": "eloquent-javascript-v4",
+          "similarity": 0.13,
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "outside-catalog-fiction",
+      "query": "Recommend a romantic fantasy novel with dragons and princesses",
+      "expectedIds": [],
+      "expectEmpty": true,
+      "status": "ok",
+      "matches": [
+        {
+          "title": "Database Design",
+          "sourceId": "otl-354",
+          "similarity": 0.1733,
+          "expected": false
+        },
+        {
+          "title": "Zero to One",
+          "sourceId": "zero-to-one",
+          "similarity": 0.1668,
+          "expected": false
+        },
+        {
+          "title": "Web Accessibility for Developers",
+          "sourceId": "otl-678",
+          "similarity": 0.1568,
+          "expected": false
+        },
+        {
+          "title": "Semantic Web Development",
+          "sourceId": "otl-1835",
+          "similarity": 0.1545,
+          "expected": false
+        },
+        {
+          "title": "Practical Game Programming",
+          "sourceId": "otl-2078",
+          "similarity": 0.1467,
+          "expected": false
+        },
+        {
+          "title": "Dive into Deep Learning",
+          "sourceId": "dive-into-deep-learning",
+          "similarity": 0.1453,
+          "expected": false
+        },
+        {
+          "title": "Deep into Pharo",
+          "sourceId": "otl-315",
+          "similarity": 0.1444,
+          "expected": false
+        },
+        {
+          "title": "Computer Networking : Principles, Protocols and Practice",
+          "sourceId": "otl-352",
+          "similarity": 0.1441,
+          "expected": false
+        },
+        {
+          "title": "Relational Databases and Microsoft Access 365",
+          "sourceId": "otl-442",
+          "similarity": 0.1433,
+          "expected": false
+        },
+        {
+          "title": "The Spec UI framework",
+          "sourceId": "otl-523",
+          "similarity": 0.1433,
+          "expected": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+name: book-discovery-local
+
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8088:8080"
+    env_file:
+      - path: ./deploy/local-catalog.env
+      - path: ./.env.compose
+        required: false
+    environment:
+      PORT: "8080"
+      BOOK_ONLY: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "127.0.0.1:5434:5432"
+    environment:
+      POSTGRES_DB: library
+      POSTGRES_USER: library
+      POSTGRES_PASSWORD: library-local-only
+    volumes:
+      - library_data:/var/lib/postgresql/data
+      - ./db/003_books.sql:/docker-entrypoint-initdb.d/003_books.sql:ro
+      - ./db/004_embeddings.sql:/docker-entrypoint-initdb.d/004_embeddings.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U library -d library"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  library_data:

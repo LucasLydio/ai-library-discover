@@ -1,0 +1,1984 @@
+{
+  "source": "Open Textbook Library",
+  "metadataTerms": "https://open.umn.edu/opentextbooks/discovery",
+  "acquisition": "https://open.umn.edu/opentextbooks/api-docs/index.html",
+  "verifiedCount": 72,
+  "verification": "Institutional catalog metadata + matching public HTML heading + successful non-placeholder image response. Full book content and publisher download availability were not independently audited.",
+  "records": [
+    {
+      "catalogId": 35,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/35.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/programming-languages-application-and-interpretation",
+      "verifiedHeading": "Programming Languages: Application and Interpretation - Version Second Edition",
+      "verifiedAt": "2026-12-13T22:16:06.396Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NDAxNDUsInB1ciI6ImJsb2JfaWQifX0=--24e89f9cea85e87d71ae7baf7f7b975471a1df09/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/Screenshot%202026-06-25%20at%209.35.08%E2%80%AFAM.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "8e89a6750417e3708b56669fb44bc6fb546c5cf27a37ebf620fd6448a918d235",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Brown University"
+      ],
+      "readingLinks": [
+        {
+          "format": "Online",
+          "url": "https://cs.brown.edu/courses/cs173/2012/book/"
+        },
+        {
+          "format": "PDF",
+          "url": "https://cs.brown.edu/courses/cs173/2012/book/book.pdf"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2007
+    },
+    {
+      "catalogId": 82,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/82.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/physical-modeling-in-matlab",
+      "verifiedHeading": "Physical Modeling in MATLAB - Version 4.0",
+      "verifiedAt": "2026-12-13T22:16:07.502Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTAyNzAsInB1ciI6ImJsb2JfaWQifX0=--ae3af7d16590843016706c6d6750ca8c4041be59/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/Screenshot%202023-11-01%20at%203.00.55%20PM.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "275e18d43c93ab0c8df36689575bdaac0d8a870928e026ef4c0d547808e51319",
+      "bookLicense": "Attribution-NonCommercial",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Green Tea Press"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://greenteapress.com/wp/physical-modeling-in-matlab/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2021
+    },
+    {
+      "catalogId": 83,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/83.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/the-little-book-of-semaphores",
+      "verifiedHeading": "The Little Book of Semaphores",
+      "verifiedAt": "2026-12-13T22:16:08.627Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NjksInB1ciI6ImJsb2JfaWQifX0=--a001fcd2fe9f37c3154f5f756fab54063eb1ae3a/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000Faux02.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "b3d36637b384db554d51ec1f42f6bb26f9913e76555a4167af9fd347cfd83fe9",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Green Tea Press"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://greenteapress.com/wp/semaphores/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2016
+    },
+    {
+      "catalogId": 144,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/144.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/programming-fundamentals-a-modular-structured-approach-using-c",
+      "verifiedHeading": "Programming Fundamentals - A Modular Structured Approach using C++",
+      "verifiedAt": "2026-12-13T22:16:09.755Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTI2LCJwdXIiOiJibG9iX2lkIn19--e1adc02bd796410f8f72ede702898794c0da2506/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000ProgFundC.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "900c063a45c1c082f550eda2de854bb44573b73bd2cb71aec4dce55517f0d95c",
+      "bookLicense": "Attribution",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "OpenStax CNX"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://archive.org/details/cnx-org-col10621"
+        },
+        {
+          "format": "Online",
+          "url": "https://archive.org/details/cnx-org-col10621"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2013
+    },
+    {
+      "catalogId": 150,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/150.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/algorithms-and-data-structures-with-applications-to-graphics-and-geometry",
+      "verifiedHeading": "Algorithms and Data Structures With Applications to Graphics and Geometry",
+      "verifiedAt": "2026-12-13T22:16:10.520Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTI4LCJwdXIiOiJibG9iX2lkIn19--65e52defbc450ae4a042b4527b2bcd3746a87021/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000AlgoDataS.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "347e1c77620891146a9a760c93f1a16eb735567930cacdcc24a90d9bbfeac54e",
+      "bookLicense": "Attribution",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Global Text Project"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://www.dropbox.com/scl/fo/rc11usa0l6c3h2amerzrv/AOWDq0yrfKhKKDN-Kw8h_RY?preview=algorithms+and+data+structures.pdf&rlkey=2bd9iq6cijo7niyw8zk72j2i4&dl=0"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2011
+    },
+    {
+      "catalogId": 161,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/161.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/operating-systems-and-middleware-supporting-controlled-interaction",
+      "verifiedHeading": "Operating Systems and Middleware: Supporting Controlled Interaction",
+      "verifiedAt": "2026-12-13T22:16:11.351Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NjU0LCJwdXIiOiJibG9iX2lkIn19--ee779c595746c9b3526124a5da920a2f7b57ef83/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000OpSysMidd.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "defa6f0799cc5f1f3bdeba0708e7de8971c7335fd510615afe8b2a03cd5e81a1",
+      "bookLicense": "Attribution-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Max Hailperin"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://ia902302.us.archive.org/27/items/osm-rev1.2/osm-rev1.2.pdf"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2015
+    },
+    {
+      "catalogId": 166,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/166.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/foundations-of-computation",
+      "verifiedHeading": "Foundations of Computation",
+      "verifiedAt": "2026-12-13T22:16:12.357Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTM4LCJwdXIiOiJibG9iX2lkIn19--3fcc601571a044e49e7d905c14b7c3d7af31ee09/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000FounCompu.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "e32be7edea08afc0358f212b40b38167483269c9bc1ceb2b7b69ff2fb8d2642e",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Carol Crichlow and David Eck"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://math.hws.edu/FoundationsOfComputation/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2011
+    },
+    {
+      "catalogId": 171,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/171.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/open-data-structures-an-introduction",
+      "verifiedHeading": "Open Data Structures: An Introduction",
+      "verifiedAt": "2026-12-13T22:16:13.716Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTQzLCJwdXIiOiJibG9iX2lkIn19--1520472c7fea8a12a5a17731dec2f4d4157954b5/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/9781927356388.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "7f49f1e771632279eb3ba376b1c397124bd95f729dee7b71c9fb7e931ec958c6",
+      "bookLicense": "Attribution-NonCommercial-NoDerivs",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Athabasca University Press"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://www.aupress.ca/books/120226-open-data-structures/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2013
+    },
+    {
+      "catalogId": 203,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/203.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/the-missing-link-an-introduction-to-web-development-and-programming",
+      "verifiedHeading": "The Missing Link: An Introduction to Web Development and Programming",
+      "verifiedAt": "2026-12-13T22:16:14.852Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTY2LCJwdXIiOiJibG9iX2lkIn19--494bb486f18b3295fc0557668ed25ec6c4bd6e65/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/9780989722650.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "d92c8d7526b36257956fb125bd82cafe1fae783c511da5422433a9c42294af36",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Open SUNY"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://milneopentextbooks.org/download-page/?dlm-dp-dl=980"
+        },
+        {
+          "format": "eBook",
+          "url": "https://milneopentextbooks.org/download-page/?dlm-dp-dl=983"
+        },
+        {
+          "format": "Online",
+          "url": "https://milnepublishing.geneseo.edu/themissinglink/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2014
+    },
+    {
+      "catalogId": 218,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/218.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/java-java-java-object-oriented-problem-solving",
+      "verifiedHeading": "Java, Java, Java: Object-Oriented Problem Solving",
+      "verifiedAt": "2026-12-13T22:16:15.932Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTc4LCJwdXIiOiJibG9iX2lkIn19--bd4faba467e42bc38e41c9bec482bf03658fcc23/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000JavaJavaJ.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "156678c69a7e66063f1075cd8d85f202cf6e1fbffd1ccc13496e0badd6d4e226",
+      "bookLicense": "Attribution",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Ralph Morelli, Ralph Walde"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://www.cs.trincoll.edu/~ram/jjj/jjj-os-20170625.pdf"
+        },
+        {
+          "format": "Online",
+          "url": "https://runestone.academy/admin/auth/login?next=/admin/auth/my_courses"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2016
+    },
+    {
+      "catalogId": 231,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/231.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/digital-circuit-projects-an-overview-of-digital-circuits-through-implementing-integrated-circuits",
+      "verifiedHeading": "Digital Circuit Projects: An Overview of Digital Circuits Through Implementing Integrated Circuits",
+      "verifiedAt": "2026-12-13T22:16:16.958Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjQ2ODAsInB1ciI6ImJsb2JfaWQifX0=--9126772514b0ff1855dfda24c9d9f97b9e59f389/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/Screen%20Shot%202025-08-15%20at%202.04.14%20PM.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "e8aeecf8c60591ece5a9b4c338356b7267e286d8d12b08c0b8c1a32ee729e141",
+      "bookLicense": "Attribution",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Gettysburg College"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://cupola.gettysburg.edu/oer/1/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2014
+    },
+    {
+      "catalogId": 233,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/233.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/introduction-to-the-modeling-and-analysis-of-complex-systems",
+      "verifiedHeading": "Introduction to the Modeling and Analysis of Complex Systems",
+      "verifiedAt": "2026-12-13T22:16:17.770Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTg5LCJwdXIiOiJibG9iX2lkIn19--a45bf6a9790a75b1ba3f7fb05c39d5df5f5b687b/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/9781942341093.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "05cf4c59a0c17e64b5fd60ea4b31c4150a4187bb498ec878742af4ab17e40ea0",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Open SUNY"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://milneopentextbooks.org/download-page/?dlm-dp-dl=1116"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2015
+    },
+    {
+      "catalogId": 285,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/285.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/think-java-how-to-think-like-a-computer-scientist",
+      "verifiedHeading": "Think Java: How To Think Like a Computer Scientist - 2e",
+      "verifiedAt": "2026-12-13T22:16:18.858Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTI4NiwicHVyIjoiYmxvYl9pZCJ9fQ==--5da702750755ec223ec700426251837a528d4a72/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/think_java_covr_large.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "a892448425fa863a0e109e4b0818df4241f3ad53fb2fcaaa39744a960de23eac",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Green Tea Press"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://greenteapress.com/wp/think-java-2e/"
+        },
+        {
+          "format": "Online",
+          "url": "https://greenteapress.com/wp/think-java-2e/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2020
+    },
+    {
+      "catalogId": 287,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/287.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/think-stats-probability-and-statistics-for-programmers",
+      "verifiedHeading": "Think Stats: Probability and Statistics for Programmers - 2e",
+      "verifiedAt": "2026-12-13T22:16:19.774Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjI4LCJwdXIiOiJibG9iX2lkIn19--62e1641c08ae6865c34a3e155cfaed5cf6da0f56/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/9781491907337.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "6a78dd8778688b45d76b5c5c6123cfdb7d4a040dec34c0962fe8cc4ad9bcfc3b",
+      "bookLicense": "Attribution-NonCommercial",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Green Tea Press"
+      ],
+      "readingLinks": [
+        {
+          "format": "Online",
+          "url": "https://greenteapress.com/thinkstats2/html/index.html"
+        },
+        {
+          "format": "PDF",
+          "url": "https://greenteapress.com/wp/think-stats-2e/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2014
+    },
+    {
+      "catalogId": 288,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/288.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/think-bayes-bayesian-statistics-made-simple",
+      "verifiedHeading": "Think Bayes: Bayesian Statistics Made Simple",
+      "verifiedAt": "2026-12-13T22:16:21.275Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjI5LCJwdXIiOiJibG9iX2lkIn19--e348f188f8d45caa76d6e62fe9baa49df41d7704/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/9781449370787.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "f89743835fbcf281ede8aa9a88cbe557112ee0b33de56139f2e793c64b2369d7",
+      "bookLicense": "Attribution-NonCommercial",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Green Tea Press"
+      ],
+      "readingLinks": [
+        {
+          "format": "Online",
+          "url": "https://www.greenteapress.com/thinkbayes/html/index.html"
+        },
+        {
+          "format": "PDF",
+          "url": "https://www.greenteapress.com/thinkbayes/thinkbayes.pdf"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2012
+    },
+    {
+      "catalogId": 289,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/289.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/think-complexity-exploring-complexity-science-with-python",
+      "verifiedHeading": "Think Complexity: Exploring Complexity Science with Python - 2e",
+      "verifiedAt": "2026-12-13T22:16:22.325Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTU0NjIsInB1ciI6ImJsb2JfaWQifX0=--36d5e79c9e4f9ce73a59b3b528b7fec428c53354/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/91situkl8QL._SY385_.jpg?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "adfc41c0ee3d8db9f96289357014bc06413657f6a50afb66bc90d5194df43ab5",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Green Tea Press"
+      ],
+      "readingLinks": [
+        {
+          "format": "Online",
+          "url": "https://greenteapress.com/complexity2/html/index.html"
+        },
+        {
+          "format": "PDF",
+          "url": "https://greenteapress.com/wp/think-complexity-2e/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2018
+    },
+    {
+      "catalogId": 290,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/290.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/think-dsp-digital-signal-processing-in-python",
+      "verifiedHeading": "Think DSP: Digital Signal Processing in Python",
+      "verifiedAt": "2026-12-13T22:16:23.159Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjMxLCJwdXIiOiJibG9iX2lkIn19--38d10feef65a363038817b2bd0b5556933814fdd/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/9781491938454.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "819d6864352000fde8fda0a94ee3d388b4cf74ae57fd174d303152ba0dd2cde0",
+      "bookLicense": "Attribution-NonCommercial",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Green Tea Press"
+      ],
+      "readingLinks": [
+        {
+          "format": "Online",
+          "url": "https://greenteapress.com/thinkdsp/html/index.html"
+        },
+        {
+          "format": "PDF",
+          "url": "https://greenteapress.com/wp/think-dsp/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2012
+    },
+    {
+      "catalogId": 313,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/313.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/squeak-by-example",
+      "verifiedHeading": "Squeak by Example",
+      "verifiedAt": "2026-12-13T22:16:23.944Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjUzLCJwdXIiOiJibG9iX2lkIn19--36209ea513ea54183c42535ead9d8f7335538a0e/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/9783952334102.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "74e5be02c187b2d2cb7e1eeeda1d4d8b3e52d1c0f78c115d2d8adbf00df5bf24",
+      "bookLicense": "Attribution-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "University of Bern"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://pdxscholar.library.pdx.edu/compsci_fac/110/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2009
+    },
+    {
+      "catalogId": 314,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/314.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/pharo-by-example-5-0",
+      "verifiedHeading": "Pharo by Example 5.0",
+      "verifiedAt": "2026-12-13T22:16:24.800Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjU0LCJwdXIiOiJibG9iX2lkIn19--9554736475f215063999450ff9e209fec291a928/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/9781365654596.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "b9f503961198feaae478fe63bb6043fc32ef86e727c251b60b134c1ba4b48839",
+      "bookLicense": "Attribution-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Stéphane Ducasse"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://books.pharo.org/updated-pharo-by-example/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2016
+    },
+    {
+      "catalogId": 315,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/315.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/deep-into-pharo",
+      "verifiedHeading": "Deep into Pharo",
+      "verifiedAt": "2026-12-13T22:16:25.629Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjU1LCJwdXIiOiJibG9iX2lkIn19--a7424ca2d6be04e4f8ee1487d5b8bcb792313d86/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/9783952334164.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "f3af9c308c585f46602490a50b842959e2edd52ec5062ce4fa756e892881934c",
+      "bookLicense": "Attribution-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Square Bracket Associates"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://files.pharo.org/books-pdfs/deep-into-pharo/2013-DeepIntoPharo-EN.pdf"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2013
+    },
+    {
+      "catalogId": 316,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/316.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/introduction-to-autonomous-robots",
+      "verifiedHeading": "Introduction to Autonomous Robots",
+      "verifiedAt": "2026-12-13T22:16:26.481Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjU2LCJwdXIiOiJibG9iX2lkIn19--ba2d9dec3174a8f833dd9bd037d88ce46b61461b/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/9781493773077.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "d3b755103410b72ac1d015ccf9a37f966cf6efb3a2c327a1fe7daff89b61aa66",
+      "bookLicense": "Attribution-NonCommercial",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Nikolaus Correll"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://github.com/Introduction-to-Autonomous-Robots/Introduction-to-Autonomous-Robots/releases"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2016
+    },
+    {
+      "catalogId": 328,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/328.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/signal-computing-digital-signals-in-the-software-domain",
+      "verifiedHeading": "Signal Computing: Digital Signals in the Software Domain",
+      "verifiedAt": "2026-12-13T22:16:27.293Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTE1NDUsInB1ciI6ImJsb2JfaWQifX0=--dbfcbd68073ec8986710d3a5b8d754d7ff410358/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/SignalComputing.jpg?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "eebac8009b8cb22b2d9839daef5307a4b26e1920f41764805ebd648008cef3ca",
+      "bookLicense": "Attribution-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Michael Stiber, Eric Larson"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://faculty.washington.edu/stiber/pubs/Signal-Computing/Signal%20Computing.pdf"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2020
+    },
+    {
+      "catalogId": 336,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/336.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/python-for-everybody-exploring-data-using-python-3",
+      "verifiedHeading": "Python for Everybody: Exploring Data Using Python 3",
+      "verifiedAt": "2026-12-13T22:16:28.527Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6Mjc2LCJwdXIiOiJibG9iX2lkIn19--3da6740b2a9593fdbe0bec9ac81ad9478fb71dc6/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/9781530051120.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "ff813264f496831f21350909053a59f550b5e128257dc83bc2f98b25dbb7439c",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Charles Severance"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://www.py4e.com/book.php"
+        },
+        {
+          "format": "eBook",
+          "url": "https://www.py4e.com/book.php"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2016
+    },
+    {
+      "catalogId": 352,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/352.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/computer-networking-principles-protocols-and-practice",
+      "verifiedHeading": "Computer Networking : Principles, Protocols and Practice",
+      "verifiedAt": "2026-12-13T22:16:29.615Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjkxLCJwdXIiOiJibG9iX2lkIn19--c4ecac785eeef9fb97363b2acb68c21f2fb449e1/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000ComNetwor.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "b6474ed2c6548ab070206e5ffa689e504060f3bb890c169124ede3cbbc5a1107",
+      "bookLicense": "Attribution",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Saylor Foundation"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://www.saylor.org/site/wp-content/uploads/2012/02/Computer-Networking-Principles-Bonaventure-1-30-31-OTC1.pdf"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2011
+    },
+    {
+      "catalogId": 353,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/353.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/an-introduction-to-computer-networks",
+      "verifiedHeading": "An Introduction to Computer Networks - Second Edition",
+      "verifiedAt": "2026-12-13T22:16:30.733Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTM3MiwicHVyIjoiYmxvYl9pZCJ9fQ==--1739d769953632a8829a284acea2ee5e2b70a70e/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/cover.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "b96cbcfd78f345b0d9b23c3d5eeba3e7deb49ada4dc4fcd2e4102d6e6ffb96c0",
+      "bookLicense": "Attribution-NonCommercial-NoDerivs",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Peter L Dordal"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://intronetworks.cs.luc.edu/"
+        },
+        {
+          "format": "Online",
+          "url": "https://intronetworks.cs.luc.edu/"
+        },
+        {
+          "format": "eBook",
+          "url": "https://intronetworks.cs.luc.edu/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2014
+    },
+    {
+      "catalogId": 354,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/354.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/database-design-2nd-edition",
+      "verifiedHeading": "Database Design - 2nd Edition",
+      "verifiedAt": "2026-12-13T22:16:31.879Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTQyNCwicHVyIjoiYmxvYl9pZCJ9fQ==--5ae3bf9271b5d6a9ec9975fbbd7d3a334cac473c/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/datbase.jpg?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "2533cdfa02a7e08bf727a70d6d1fdace08800ffe2bc3060332380ecbd17a0893",
+      "bookLicense": "Attribution",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "BCcampus"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://opentextbc.ca/dbdesign01/"
+        },
+        {
+          "format": "Online",
+          "url": "https://opentextbc.ca/dbdesign01/"
+        },
+        {
+          "format": "eBook",
+          "url": "https://opentextbc.ca/dbdesign01/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2014
+    },
+    {
+      "catalogId": 419,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/419.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/introduction-to-programming-using-java-seventh-edition",
+      "verifiedHeading": "Introduction to Programming Using Java - Eighth Edition",
+      "verifiedAt": "2026-12-13T22:16:32.942Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6Njg2LCJwdXIiOiJibG9iX2lkIn19--312b4241818dbe9ec563584b8e88ebdf09568d5c/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000ProUsiJav.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "4569b750a96f098717a6835a271cbe26c19605fccf7b07652e44dfc2a70ea6a5",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "David J. Eck"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://math.hws.edu/javanotes/"
+        },
+        {
+          "format": "eBook",
+          "url": "https://math.hws.edu/javanotes/"
+        },
+        {
+          "format": "Online",
+          "url": "https://math.hws.edu/javanotes/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2015
+    },
+    {
+      "catalogId": 420,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/420.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/introduction-to-computer-graphics",
+      "verifiedHeading": "Introduction to Computer Graphics",
+      "verifiedAt": "2026-12-13T22:16:33.797Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzQ5LCJwdXIiOiJibG9iX2lkIn19--60242d630a9a4cf9b1ba4078607b63ffb4ec8640/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000CompGraph.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "74740ee7ad86bf29afb8630ac5ad22505e8fde2420e1ab8b2ad3852e9d321d00",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "David J. Eck"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://math.hws.edu/graphicsbook/"
+        },
+        {
+          "format": "Online",
+          "url": "https://math.hws.edu/graphicsbook/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2016
+    },
+    {
+      "catalogId": 440,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/440.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/java-with-bluej",
+      "verifiedHeading": "Java with BlueJ",
+      "verifiedAt": "2026-12-13T22:16:34.591Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzY5LCJwdXIiOiJibG9iX2lkIn19--22eb11c65b00a078cd57ec14242f0db185c527ef/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000JavWitBlu.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "127345f5ad2b1244ebaed90b98d5c4b275475bb265d544b92902d26c09215218",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Ron McFadyen"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://www.acs.uwinnipeg.ca/rmcfadyen/CreativeCommons/Java%20With%20BlueJ%20Sept%202019.pdf"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2016
+    },
+    {
+      "catalogId": 442,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/442.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/relational-databases-and-microsoft-access",
+      "verifiedHeading": "Relational Databases and Microsoft Access 365 - Version 4.0",
+      "verifiedAt": "2026-12-13T22:16:36.036Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTE0MTQsInB1ciI6ImJsb2JfaWQifX0=--345c394fdeb91e2539e9a79a5f1c8967867d15c5/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/Screen%20Shot%202024-03-25%20at%2011.44.47%20AM.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "5fe0bbbef8a2b9b400d4927102a237c42ff9ffdb13b554e5e210c1897414e47c",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Ron McFadyen"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://ecampusontario.pressbooks.pub/relationaldatabasesandmicrosoftaccess365/"
+        },
+        {
+          "format": "eBook",
+          "url": "https://ecampusontario.pressbooks.pub/relationaldatabasesandmicrosoftaccess365/"
+        },
+        {
+          "format": "Online",
+          "url": "https://ecampusontario.pressbooks.pub/relationaldatabasesandmicrosoftaccess365/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2021
+    },
+    {
+      "catalogId": 497,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/497.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/introduction-to-mips-assembly-language-programming",
+      "verifiedHeading": "Introduction to MIPS Assembly Language Programming",
+      "verifiedAt": "2026-12-13T22:16:37.106Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NDI1LCJwdXIiOiJibG9iX2lkIn19--4f96e4b284da8f20e93afd0e03932cbfb6071e06/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000IntroMIPS.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "de31c90762e30a834692f683fadd94f38dd45599206dd3f7b12a2335c265a41b",
+      "bookLicense": "Attribution",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Charles W. Kann III"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://cupola.gettysburg.edu/oer/2/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2016
+    },
+    {
+      "catalogId": 523,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/523.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/the-spec-ui-framework",
+      "verifiedHeading": "The Spec UI framework",
+      "verifiedAt": "2026-12-13T22:16:37.897Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NDQ4LCJwdXIiOiJibG9iX2lkIn19--a2fe986a5a834c7235a59c51747d48433682969f/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/9781326927462.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "cc899aef42178fd73d4d3462abb4a0830096e012a3a4815f502e0e7a014b435b",
+      "bookLicense": "Attribution-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Square Bracket Associates"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://books.pharo.org/spec-tutorial/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2017
+    },
+    {
+      "catalogId": 560,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/560.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/high-performance-computing",
+      "verifiedHeading": "High Performance Computing",
+      "verifiedAt": "2026-12-13T22:16:38.883Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NDgzLCJwdXIiOiJibG9iX2lkIn19--1c5ebc84fb76f1b19a561c98df87f6b514344b42/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000HigPerCom.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "0457dcc419aa9dfd37aef2b11f7eb7abeea7ab03aff9e27e1dff9ab3b2e255b0",
+      "bookLicense": "Attribution",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "OpenStax CNX"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://archive.org/details/cnx-org-col11136"
+        },
+        {
+          "format": "eBook",
+          "url": "https://archive.org/details/cnx-org-col11136"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2010
+    },
+    {
+      "catalogId": 572,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/572.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/embedded-controllers-using-c-and-arduino-2e",
+      "verifiedHeading": "Embedded Controllers Using C and Arduino - 2e",
+      "verifiedAt": "2026-12-13T22:16:40.056Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NDk1LCJwdXIiOiJibG9iX2lkIn19--dda64faab36c7a890e167b1123280f05873dfae0/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000EmbConUCA.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "3609e78e02def465e656ea1dc2f78dc6e4f1306bfaacda2d4cfba203d6c92fbe",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "dissidents"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "http://www.dissidents.com/resources/EmbeddedControllers.pdf"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2018
+    },
+    {
+      "catalogId": 581,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/581.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/a-byte-of-python",
+      "verifiedHeading": "A Byte of Python",
+      "verifiedAt": "2026-12-13T22:16:41.338Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTA0LCJwdXIiOiJibG9iX2lkIn19--c7854918d8c5eb4d328d3db4d744945f00510adb/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000ByteOPyto.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "7971696bedaea15daa0353c67e8c23a8d0bafd9d8615f336c05900147c8ebed1",
+      "bookLicense": "Attribution-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Swaroop C H"
+      ],
+      "readingLinks": [
+        {
+          "format": "Online",
+          "url": "https://python.swaroopch.com/"
+        },
+        {
+          "format": "PDF",
+          "url": "https://github.com/swaroopch/byte-of-python/releases/tag/va62ee8caa3475e8733c40918bbe16719b4904693"
+        },
+        {
+          "format": "eBook",
+          "url": "https://github.com/swaroopch/byte-of-python/releases/tag/va62ee8caa3475e8733c40918bbe16719b4904693"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2013
+    },
+    {
+      "catalogId": 593,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/593.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/implementing-a-one-address-cpu-in-logisim",
+      "verifiedHeading": "Implementing a One Address CPU in Logisim",
+      "verifiedAt": "2026-12-13T22:16:42.463Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTE2LCJwdXIiOiJibG9iX2lkIn19--96a724ca59f20c8465d809af81cc88cf3e84a66b/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000ImpOneAdd.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "aadde7eacb5deb85205682d04aaf4c28357fb29365ba26510a5cc512e4ff980d",
+      "bookLicense": "Attribution",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "A.T. Still University"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://cupola.gettysburg.edu/oer/3/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2016
+    },
+    {
+      "catalogId": 618,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/618.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/object-oriented-reengineering-patterns",
+      "verifiedHeading": "Object-Oriented Reengineering Patterns",
+      "verifiedAt": "2026-12-13T22:16:43.442Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTQ5LCJwdXIiOiJibG9iX2lkIn19--f9b1e10eabac83a2a8b249079e80eb94c3f1dcea/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000ObjReePat.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "b0f688bc9361592c56dc0a67bf8b98f8311b32aa347c77f8d08bdd14af086e1b",
+      "bookLicense": "Attribution-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Stéphane Ducasse"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://www.oscar.nierstrasz.org/files/oorp/OORP-2013-11-27.pdf"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2008
+    },
+    {
+      "catalogId": 619,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/619.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/how-to-think-like-a-computer-scientist-c-version",
+      "verifiedHeading": "How to Think Like a Computer Scientist: C++ Version",
+      "verifiedAt": "2026-12-13T22:16:44.455Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTUwLCJwdXIiOiJibG9iX2lkIn19--6443aaa5feb2ffb644bafec1f1ae284659ef7fe3/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000HowComCpp.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "5d6c35f217064b0b5ffc3ef5f2a8a61dac027f948d7331bbf687a894476d3e5f",
+      "bookLicense": "Attribution-NonCommercial",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Green Tea Press"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://greenteapress.com/wp/think-c/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2012
+    },
+    {
+      "catalogId": 620,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/620.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/how-to-think-like-a-computer-scientist-c-version-1999",
+      "verifiedHeading": "How to Think Like a Computer Scientist: C Version",
+      "verifiedAt": "2026-12-13T22:16:45.497Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTUxLCJwdXIiOiJibG9iX2lkIn19--66948fed68b79cc26ecbff6c871af14109711146/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000HowComCve.PNG?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "5d6aa7f92ef9cf697fd71fca6206282615029a91467ba297070ac2efb5a69bcb",
+      "bookLicense": "Attribution-NonCommercial",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Green Tea Press"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://github.com/tscheffl/ThinkC"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 1999
+    },
+    {
+      "catalogId": 621,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/621.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/think-data-structures-algorithms-and-information-retrieval-in-java",
+      "verifiedHeading": "Think Data Structures: Algorithms and Information Retrieval in Java",
+      "verifiedAt": "2026-12-13T22:16:46.505Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NTUyLCJwdXIiOiJibG9iX2lkIn19--af79af919a1e52a35fa44e082319c359c3da301d/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000ThiDatStr.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "497e6a5b3800ad17e2c14e03f6570fea2a12890022a179193b6bdd9de2eba1f1",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Green Tea Press"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://greenteapress.com/wp/think-data-structures/"
+        },
+        {
+          "format": "Online",
+          "url": "https://greenteapress.com/thinkdast/html/index.html"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2016
+    },
+    {
+      "catalogId": 677,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/677.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/making-games-with-python-pygame",
+      "verifiedHeading": "Making Games with Python & Pygame",
+      "verifiedAt": "2026-12-13T22:16:47.491Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NjIzLCJwdXIiOiJibG9iX2lkIn19--85e1be9b513ace31872411323c7ae7c3f88b4d03/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/9781469901732.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "52ef1b36ae355c2401f7bca77dcd0b748f21ea5a8eadaa2edd1b2289ef4b5c42",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Albert Sweigart"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://inventwithpython.com/makinggames.pdf"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2012
+    },
+    {
+      "catalogId": 678,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/678.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/web-accessibility-for-developers",
+      "verifiedHeading": "Web Accessibility for Developers",
+      "verifiedAt": "2026-12-13T22:16:48.489Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NjI0LCJwdXIiOiJibG9iX2lkIn19--b95d8b8f382f158f1cbb3efb2de171f8fc2bcf4c/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000WebAccDev.jpg?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "0830e0d89aeb00dfaef656531bea9ac8db2f25a9d90187a0dff46390c4333975",
+      "bookLicense": "Attribution",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Ryerson University"
+      ],
+      "readingLinks": [
+        {
+          "format": "Online",
+          "url": "https://pressbooks.library.ryerson.ca/wafd/"
+        },
+        {
+          "format": "PDF",
+          "url": "https://pressbooks.library.ryerson.ca/wafd/"
+        },
+        {
+          "format": "eBook",
+          "url": "https://pressbooks.library.ryerson.ca/wafd/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2019
+    },
+    {
+      "catalogId": 680,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/680.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/professional-web-accessibility-auditing-made-easy",
+      "verifiedHeading": "Professional Web Accessibility Auditing Made Easy",
+      "verifiedAt": "2026-12-13T22:16:49.663Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NjI2LCJwdXIiOiJibG9iX2lkIn19--b7f36b2c8e95d50d518257c28e097f5a6b6e549d/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000ProWebAcc.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "b8bbbf32178a4045f3c90376088e9fa1726ef165b64eb9202b3cbccf1fa68359",
+      "bookLicense": "Attribution-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Ryerson University"
+      ],
+      "readingLinks": [
+        {
+          "format": "Online",
+          "url": "https://pressbooks.library.ryerson.ca/pwaa/"
+        },
+        {
+          "format": "PDF",
+          "url": "https://pressbooks.library.ryerson.ca/pwaa/"
+        },
+        {
+          "format": "eBook",
+          "url": "https://pressbooks.library.ryerson.ca/pwaa/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2018
+    },
+    {
+      "catalogId": 733,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/733.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/x86-64-assembly-language-programming-with-ubuntu",
+      "verifiedHeading": "x86-64 Assembly Language Programming with Ubuntu",
+      "verifiedAt": "2026-12-13T22:16:50.714Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6Njc4LCJwdXIiOiJibG9iX2lkIn19--37c88a8474067b4db1dea8df8e264800603306db/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000AssemblyU.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "abc9ddee474f5757b5b2a09d56a752422d5e9b8f2bdd9629fd6d2c939be5e36f",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Ed Jorgensen"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "http://www.egr.unlv.edu/~ed/assembly64.pdf"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2019
+    },
+    {
+      "catalogId": 734,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/734.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/mips-assembly-language-programming-using-qtspim",
+      "verifiedHeading": "MIPS Assembly Language Programming using QtSpim",
+      "verifiedAt": "2026-12-13T22:16:51.537Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6Njc5LCJwdXIiOiJibG9iX2lkIn19--d58e1a0054be2f52e442197d840f2be4fb2bd582/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000MIPSQTSPI.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "b2ac9a11d91d1e0737d4e1d60514e30cebeebfd6ed2b85b3a8d1cce0103881ed",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Ed Jorgensen"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "http://www.egr.unlv.edu/~ed/MIPStextSMv11.pdf"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2017
+    },
+    {
+      "catalogId": 735,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/735.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/introduction-to-programming-using-fortran-95-2003-2008",
+      "verifiedHeading": "Introduction to Programming using Fortran 95/2003/2008",
+      "verifiedAt": "2026-12-13T22:16:52.594Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NjgwLCJwdXIiOiJibG9iX2lkIn19--94a6928950ef9a742bc476af7e397cf3b4950911/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/0000ProFortra.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "2ec9279517c0d3238e18506bc3aa802b5daa5e11b5390bf96cbdcb1b12c677f7",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Ed Jorgensen"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "http://www.egr.unlv.edu/~ed/fortranv3.pdf"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2018
+    },
+    {
+      "catalogId": 771,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/771.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/computer-networks-a-systems-approach",
+      "verifiedHeading": "Computer Networks: A Systems Approach",
+      "verifiedAt": "2026-12-13T22:16:53.710Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTkxNywicHVyIjoiYmxvYl9pZCJ9fQ==--b848594058900ba40e7655f54c696134fcb44c70/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/peterson-cover-med.jpg?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "add1afc4b9de05ce835bdb0d1d72859f1e4e003faf24b631effcf26ca819b2ca",
+      "bookLicense": "Attribution",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Larry Peterson and Bruce Davie"
+      ],
+      "readingLinks": [
+        {
+          "format": "Online",
+          "url": "https://book.systemsapproach.org/"
+        },
+        {
+          "format": "PDF",
+          "url": "https://github.com/SystemsApproach/book/releases"
+        },
+        {
+          "format": "eBook",
+          "url": "https://github.com/SystemsApproach/book/releases"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2019
+    },
+    {
+      "catalogId": 842,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/842.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/blueprints-creating-describing-and-implementing-designs-for-larger-scale-software-projects-davis",
+      "verifiedHeading": "Blueprints: Creating, Describing, and Implementing Designs for Larger-scale Software Projects - version 2.5",
+      "verifiedAt": "2026-12-13T22:16:54.759Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTE3NDMsInB1ciI6ImJsb2JfaWQifX0=--0c1e4ad172d610855116fa5321da17746b3c3dd0/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/front_cover.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "bca06296452b8180d65410373fc3a1b18d98802849dd999410f0ab0d3f408c0c",
+      "bookLicense": "Attribution-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "University of Mary Washington"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://stephendavies.org/blue.pdf"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2024
+    },
+    {
+      "catalogId": 897,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/897.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/the-joy-of-cryptography",
+      "verifiedHeading": "The Joy of Cryptography",
+      "verifiedAt": "2026-12-13T22:16:55.782Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTMwMiwicHVyIjoiYmxvYl9pZCJ9fQ==--511dc08d58210065e7ce9ad88caa030a53ae9e24/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/joycrypto.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "852755642532baa21b73ef22b83e887bf17e522097fa63fc18c995689fe2d76e",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Oregon State University"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://mountainscholar.org/items/d3737716-9a9c-4ae3-8d02-304cde626299"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2017
+    },
+    {
+      "catalogId": 907,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/907.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/think-raku-how-to-think-like-a-computer-scientist-2nd-edition",
+      "verifiedHeading": "Think Raku: How to Think Like a Computer Scientist - 2nd edition",
+      "verifiedAt": "2026-12-13T22:16:56.823Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTQzNSwicHVyIjoiYmxvYl9pZCJ9fQ==--64ffe9a7435e0c38e4f1800c7b62aef490e8acb1/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/thinkperl6.jpg?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "75ae1abf94e37a6cbfefb49ec6e4984aace979e800275c7d57583eecf7ff46af",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Green Tea Press"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://greenteapress.com/wp/think-perl-6/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2017
+    },
+    {
+      "catalogId": 996,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/996.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/computer-science-i",
+      "verifiedHeading": "Computer Science I - Version 1.3.7",
+      "verifiedAt": "2026-12-13T22:16:58.638Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjI2NiwicHVyIjoiYmxvYl9pZCJ9fQ==--bebe5324704b51479b38acdcc4bd61ba239dd0b8/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/CSI%201.JPG?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "e84c7e0103b247248a497a7411a7f5fd8ea9016fd2965b9b54b83dcb5b979e39",
+      "bookLicense": "Attribution-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Chris Bourke"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://bitbucket.org/chrisbourke/computersciencei/raw/44fb9b39be3221dc02c1b5d0712f9b9f03260e46/ComputerScienceOne.pdf"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2018
+    },
+    {
+      "catalogId": 1017,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/1017.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/an-open-guide-to-data-structures-and-algorithms",
+      "verifiedHeading": "An Open Guide to Data Structures and Algorithms",
+      "verifiedAt": "2026-12-13T22:16:59.476Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTAzMjQsInB1ciI6ImJsb2JfaWQifX0=--f361efb41bbf2fd105d95e93835c873f090724f9/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/Open-Guide-to-Data-Structures-mockup-6-x-9-350x525.jpg?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "c32a156c6b0028f764e72eee03de22f01976cf3f8da413280f89c195f589d6b4",
+      "bookLicense": "Attribution",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "PALNI"
+      ],
+      "readingLinks": [
+        {
+          "format": "Online",
+          "url": "https://pressbooks.palni.org/anopenguidetodatastructuresandalgorithms/"
+        },
+        {
+          "format": "PDF",
+          "url": "https://pressbooks.palni.org/anopenguidetodatastructuresandalgorithms/"
+        },
+        {
+          "format": "eBook",
+          "url": "https://pressbooks.palni.org/anopenguidetodatastructuresandalgorithms/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2023
+    },
+    {
+      "catalogId": 1121,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/1121.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/evidence-based-software-engineering",
+      "verifiedHeading": "Evidence-based Software Engineering",
+      "verifiedAt": "2026-12-13T22:17:00.469Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzI4MywicHVyIjoiYmxvYl9pZCJ9fQ==--cd1f340cfd8195698a5bccbf4417c2a2445a6003/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/ESEUR-Cover_630-446.jpg?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "3e8822383d7f971c06de6c9f7baf88780003712c328b67cd74e40fe8552a7b9c",
+      "bookLicense": "Attribution-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Knowledge Software"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "http://knosof.co.uk/ESEUR/ESEUR.pdf"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2020
+    },
+    {
+      "catalogId": 1167,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/1167.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/patterns-for-beginning-programmers",
+      "verifiedHeading": "Patterns for Beginning Programmers",
+      "verifiedAt": "2026-12-13T22:17:01.471Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzczNCwicHVyIjoiYmxvYl9pZCJ9fQ==--4e5fef9e763bba59835efbde53da3cbf37d81533/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/cover-1-768x993.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "49cf760d53acfbb539faca080b9f819abd19c1ccdb84958cd0b3e1c1d115c80b",
+      "bookLicense": "Attribution",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "James Madison University"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://pressbooks.lib.jmu.edu/programmingpatterns/"
+        },
+        {
+          "format": "eBook",
+          "url": "https://pressbooks.lib.jmu.edu/programmingpatterns/"
+        },
+        {
+          "format": "Online",
+          "url": "https://pressbooks.lib.jmu.edu/programmingpatterns/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2022
+    },
+    {
+      "catalogId": 1372,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/1372.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/programming-persistent-memory-a-comprehensive-guide-for-developers",
+      "verifiedHeading": "Programming Persistent Memory: A Comprehensive Guide for Developers",
+      "verifiedAt": "2026-12-13T22:17:03.081Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NDYxNywicHVyIjoiYmxvYl9pZCJ9fQ==--2240dd4e7b440f5a142b100dde288cb2ed6c7686/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/Screen%20Shot%202023-03-13%20at%201.09.35%20PM.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "d429ebba2b5a10114c6b4648a75f03077e25467a9f3e33f4aedeb3ba12cb50e6",
+      "bookLicense": "Attribution",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Apress"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://link.springer.com/content/pdf/10.1007/978-1-4842-4932-1.pdf?pdf=button+sticky&error=cookies_not_supported&code=84101632-daa8-4f9d-9616-c14fce534e37"
+        },
+        {
+          "format": "eBook",
+          "url": "https://link.springer.com/download/epub/10.1007/978-1-4842-4932-1.epub?error=cookies_not_supported&code=63cca1a7-ad4c-4f05-9911-ba665c2955b7"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2020
+    },
+    {
+      "catalogId": 1381,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/1381.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/producing-open-source-software-how-to-run-a-successful-free-software-project",
+      "verifiedHeading": "Producing Open Source Software: How to Run a Successful Free Software Project - 2nd Edition",
+      "verifiedAt": "2026-12-13T22:17:03.864Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NDYyNiwicHVyIjoiYmxvYl9pZCJ9fQ==--ae3ff73915e9edbfe5ccc2216abeb0c73495f1dc/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/producingoss-cover-small.gif?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "233212834c9faaf7f32967b04a0effc5bff95835c1d97fe98901748ee822866c",
+      "bookLicense": "Attribution-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Karl Fogel"
+      ],
+      "readingLinks": [
+        {
+          "format": "Online",
+          "url": "https://producingoss.com/en/index.html"
+        },
+        {
+          "format": "eBook",
+          "url": "https://producingoss.com/en/producingoss.epub"
+        },
+        {
+          "format": "PDF",
+          "url": "https://producingoss.com/en/producingoss-letter.pdf"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2005
+    },
+    {
+      "catalogId": 1516,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/1516.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/the-shallow-and-the-deep-a-biased-introduction-to-neural-networks-and-old-school-machine-learning",
+      "verifiedHeading": "The Shallow and the Deep: A biased introduction to neural networks and old school machine learning",
+      "verifiedAt": "2026-12-13T22:17:04.740Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTAwNzcsInB1ciI6ImJsb2JfaWQifX0=--d12a918868e594d582f6d091f5f991ec0c6cc74c/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/submission_130_126_coverImage_en_US_t.jpg?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "4141fde2ffbc450e0b35437c1cba6490917eb73d78bb7b9d5b724afd31ce7c5b",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "University of Groningen Press"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://books.ugp.rug.nl/index.php/ugp/catalog/book/130"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2023
+    },
+    {
+      "catalogId": 1557,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/1557.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/handbook-of-software-engineering-methods",
+      "verifiedHeading": "Handbook of Software Engineering Methods - 2nd Edition",
+      "verifiedAt": "2026-12-13T22:17:05.682Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTA1OTksInB1ciI6ImJsb2JfaWQifX0=--7584c74e0cac948c72afb69ded6e29c251b16020/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/Software-Engineering-Methods-350x453.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "3ea64864ae0b072b0da267e8da0cc42fa6ef6a5440ba9a3d082cb99e91cab964",
+      "bookLicense": "Attribution-NonCommercial",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Oregon State University"
+      ],
+      "readingLinks": [
+        {
+          "format": "Online",
+          "url": "https://open.oregonstate.education/setextbook/"
+        },
+        {
+          "format": "PDF",
+          "url": "https://open.oregonstate.education/setextbook/"
+        },
+        {
+          "format": "eBook",
+          "url": "https://open.oregonstate.education/setextbook/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2024
+    },
+    {
+      "catalogId": 1656,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/1656.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/building-user-interfaces-for-modern-web-applications-react-programming",
+      "verifiedHeading": "Building User Interfaces for Modern Web Applications: React Programming",
+      "verifiedAt": "2026-12-13T22:17:06.626Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTE2ODEsInB1ciI6ImJsb2JfaWQifX0=--0dab005f64582dc7f14338ecf4e786faaf52adee/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/Yang_BuildingUserInterfaces-767x1024.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "d3d3962ac71f03c5ba571ebbf7afd79b5020ba36b3f6aa35d5bcab9ac11668eb",
+      "bookLicense": "Attribution-NonCommercial",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "The Pennsylvania Alliance for Design of Open Textbooks (PA-ADOPT)"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://paadopt.org/bookshelf/building-user-interfaces-for-modern-web-applications-react-programming/"
+        },
+        {
+          "format": "eBook",
+          "url": "https://paadopt.org/bookshelf/building-user-interfaces-for-modern-web-applications-react-programming/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2024
+    },
+    {
+      "catalogId": 1689,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/1689.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/introduction-to-data-science-using-python",
+      "verifiedHeading": "Introduction to Data Science Using Python",
+      "verifiedAt": "2026-12-13T22:17:07.590Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTIwNjgsInB1ciI6ImJsb2JfaWQifX0=--20bf5e68a1757815a065cd7f3c18a9751370eb60/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/Agah_DataSciencePython-1-767x1024.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "ecf4110bf2e4da9f2222d13794232767f83896cecd220bae0d1d0737ecf97c19",
+      "bookLicense": "Attribution-NonCommercial",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "The Pennsylvania Alliance for Design of Open Textbooks (PA-ADOPT)"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://paadopt.org/bookshelf/introduction-to-data-science-using-python/"
+        },
+        {
+          "format": "eBook",
+          "url": "https://paadopt.org/bookshelf/introduction-to-data-science-using-python/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2024
+    },
+    {
+      "catalogId": 1694,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/1694.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/mastering-enterprise-networks",
+      "verifiedHeading": "Mastering Enterprise Networks",
+      "verifiedAt": "2026-12-13T22:17:08.517Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTIxMDMsInB1ciI6ImJsb2JfaWQifX0=--00bca8e9586513e3cc0d270711f0bdc8924cb392/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/1-and-0-fighting-350x400.jpg?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "fc2d63a6ed8c0c6762c76c35d23c0cb9dbb99e91fea8a915e5baaeacb09300c4",
+      "bookLicense": "Attribution",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Embry-Riddle Aeronautical University"
+      ],
+      "readingLinks": [
+        {
+          "format": "Online",
+          "url": "https://eaglepubs.erau.edu/mastering-enterprise-networks-labs/"
+        },
+        {
+          "format": "PDF",
+          "url": "https://eaglepubs.erau.edu/mastering-enterprise-networks-labs/"
+        },
+        {
+          "format": "eBook",
+          "url": "https://eaglepubs.erau.edu/mastering-enterprise-networks-labs/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2024
+    },
+    {
+      "catalogId": 1805,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/1805.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/programming-with-java",
+      "verifiedHeading": "Programming with Java - Second Edition",
+      "verifiedAt": "2026-12-13T22:17:09.415Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTQ0NDksInB1ciI6ImJsb2JfaWQifX0=--e76c65ec98f48cec19db137367613b72bb86b670/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/BhuiyanAmiruzzaman_ProgrammingWithJava-767x1024.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "92ce68530f6380dd2a4cdf8a66b3876db6345e2e19d83a09fbd874a60ff22a56",
+      "bookLicense": "Attribution-NonCommercial",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "The Pennsylvania Alliance for Design of Open Textbooks (PA-ADOPT)"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://paadopt.org/bookshelf/programming-with-java/"
+        },
+        {
+          "format": "eBook",
+          "url": "https://paadopt.org/bookshelf/programming-with-java/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2025
+    },
+    {
+      "catalogId": 1835,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/1835.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/semantic-web-development",
+      "verifiedHeading": "Semantic Web Development",
+      "verifiedAt": "2026-12-13T22:17:10.354Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTQ5OTQsInB1ciI6ImJsb2JfaWQifX0=--bbec73db9a89e7592c38ea32f16413f494eb6275/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/swd.jpg?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "10e8378f28f0b203d47c0b2265984bcc9067c406b102ffa781d5ac92802386c7",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Sean Burns"
+      ],
+      "readingLinks": [
+        {
+          "format": "Online",
+          "url": "https://cseanburns.github.io/semantic_web_development/#introduction-to-semantic-web-development"
+        },
+        {
+          "format": "eBook",
+          "url": "https://github.com/cseanburns/semantic_web_development"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2025
+    },
+    {
+      "catalogId": 1837,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/1837.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/operating-systems-and-infrastructure-in-data-science",
+      "verifiedHeading": "Operating Systems and Infrastructure in Data Science",
+      "verifiedAt": "2026-12-13T22:17:11.237Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTUwMDAsInB1ciI6ImJsb2JfaWQifX0=--ed63525a7fc1b151d4746b1b7e14c55cd3c0d7b5/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/osids.jpg?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "c1951150e75d38c090787e2d3b7c3647a854753709cb729795c15800731f275e",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "vdf Hochschulverlag"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://digitalcollection.zhaw.ch/items/ed1a3e7b-420c-479b-add1-a10f990d9a4c"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2023
+    },
+    {
+      "catalogId": 1879,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/1879.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/introduction-to-computer-programming-with-python",
+      "verifiedHeading": "Introduction to Computer Programming with Python",
+      "verifiedAt": "2026-12-13T22:17:12.204Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjEzNjAsInB1ciI6ImJsb2JfaWQifX0=--5d55dc177ef2342c0fdaef724d30934c34ec64d1/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/Introduction-to-Computer-Programming-with-Python-cover-web-420x600.jpg?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "6f9c56c14f825f9228d5544694bf32a22bf582ea890c4f8fb167ce5d32fe01cc",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Athabasca University Press"
+      ],
+      "readingLinks": [
+        {
+          "format": "Online",
+          "url": "https://read.aupress.ca/projects/introduction-to-computer-programming-with-python"
+        },
+        {
+          "format": "PDF",
+          "url": "https://www.aupress.ca/books/oer-202301-introduction-to-computer-programming-with-python/"
+        },
+        {
+          "format": "eBook",
+          "url": "https://www.aupress.ca/books/oer-202301-introduction-to-computer-programming-with-python/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2023
+    },
+    {
+      "catalogId": 2067,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/2067.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/discrete-mathematics-for-information-technology-first-canadian-edition",
+      "verifiedHeading": "Discrete Mathematics for Information Technology - First Canadian Edition",
+      "verifiedAt": "2026-12-13T22:17:13.731Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NDA0ODUsInB1ciI6ImJsb2JfaWQifX0=--c5152225e56ccc498ec9f7ea858fb6ec38581c9e/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/Discrete-Math-for-IT-Cover-768x994.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "adffd56c328784b46d0acd5163be4eba77e5abb1374341cb166a2a66338cf307",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Kwantlen Polytechnic University"
+      ],
+      "readingLinks": [
+        {
+          "format": "eBook",
+          "url": "https://kpu.pressbooks.pub/discretemath/"
+        },
+        {
+          "format": "Online",
+          "url": "https://kpu.pressbooks.pub/discretemath/"
+        },
+        {
+          "format": "PDF",
+          "url": "https://kpu.pressbooks.pub/discretemath/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2026
+    },
+    {
+      "catalogId": 2078,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/2078.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/practical-game-programming",
+      "verifiedHeading": "Practical Game Programming",
+      "verifiedAt": "2026-12-13T22:17:14.523Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NDA1NjUsInB1ciI6ImJsb2JfaWQifX0=--7258021ae0fb27c229327d13ba71c68c5828bfd5/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/Practical-Game-Programming-cover-web.jpg?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "dadd68f0ef41784367ae008db4bd2f4b9f7c6f62427ebf10b37fd89a1562df42",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Athabasca University Press"
+      ],
+      "readingLinks": [
+        {
+          "format": "eBook",
+          "url": "https://www.aupress.ca/books/oer-202606-practical-game-programming/"
+        },
+        {
+          "format": "Online",
+          "url": "https://www.aupress.ca/books/oer-202606-practical-game-programming/"
+        },
+        {
+          "format": "PDF",
+          "url": "https://www.aupress.ca/books/oer-202606-practical-game-programming/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2026
+    },
+    {
+      "catalogId": 2110,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/2110.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/computer-organization-and-assembly-language-programming-1st-edition",
+      "verifiedHeading": "Computer Organization and Assembly Language Programming - 1st Edition",
+      "verifiedAt": "2026-12-13T22:17:15.247Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NDE1ODksInB1ciI6ImJsb2JfaWQifX0=--851675d07e88967cb633d2e6772e37b7dc3f01f4/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/Screenshot%202026-09-10%20at%203.53.55%E2%80%AFPM.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "0fdd913cf9235e158f5a3db3491ec8bfec52c5264ae0aac11c5a993f12f2787c",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Mavs Open Press"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://mavmatrix.uta.edu/oer_mavsopenpress2/3/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2026
+    },
+    {
+      "catalogId": 2131,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/2131.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/programming-for-computations-python-a-gentle-introduction-to-numerical-simulations-with-python-3-6",
+      "verifiedHeading": "Programming for Computations - Python: A Gentle Introduction to Numerical Simulations with Python 3.6",
+      "verifiedAt": "2026-12-13T22:17:15.973Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NDI0MDYsInB1ciI6ImJsb2JfaWQifX0=--6d924ef90eed7d28e788e772258350403b9a5846/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/Screenshot%202026-10-20%20at%207.50.45%E2%80%AFPM.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "b929e0ad32f59415d3621d7ac8601a153aa58d82339fcd5cc0bfb6861b1a14a1",
+      "bookLicense": "Attribution",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Springer"
+      ],
+      "readingLinks": [
+        {
+          "format": "eBook",
+          "url": "https://link.springer.com/book/10.1007/978-3-030-16877-3"
+        },
+        {
+          "format": "PDF",
+          "url": "https://link.springer.com/book/10.1007/978-3-030-16877-3"
+        },
+        {
+          "format": "Online",
+          "url": "https://link.springer.com/book/10.1007/978-3-030-16877-3"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2020
+    },
+    {
+      "catalogId": 2137,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/2137.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/cisc-187-data-structures-in-c",
+      "verifiedHeading": "CISC 187: Data Structures in C++",
+      "verifiedAt": "2026-12-13T22:17:16.630Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NDI0NzEsInB1ciI6ImJsb2JfaWQifX0=--bbf949bdd8f9c045be478195e01491e14120c30c/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/Screenshot%202026-10-22%20at%209.57.57%E2%80%AFAM.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "4efbfa52d7bf996e01c19e60cc711d6e4ea63dd41c636bbfca876a742a2a8842",
+      "bookLicense": "Free Documentation License (GNU)",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Dave Parillo"
+      ],
+      "readingLinks": [
+        {
+          "format": "Online",
+          "url": "https://daveparillo.github.io/cisc187-reader/index.html"
+        },
+        {
+          "format": "PDF",
+          "url": "https://daveparillo.github.io/cisc187-reader/index.html"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2026
+    },
+    {
+      "catalogId": 2145,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/2145.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/data-structures-algorithms-and-the-wisdom-to-know-the-difference",
+      "verifiedHeading": "Data Structures, Algorithms, and the Wisdom to Know the Difference",
+      "verifiedAt": "2026-12-13T22:17:17.520Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NDI1MTMsInB1ciI6ImJsb2JfaWQifX0=--81c27320021f628c6fa4d58dc0d0a6d09cef0dcd/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/Data%20Structures%20Cover.jpg?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "f57c28d69109c912ef30f2f7afadc7470ec369772f014e99d563125492c6012b",
+      "bookLicense": "Attribution",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Oklahoma State University"
+      ],
+      "readingLinks": [
+        {
+          "format": "eBook",
+          "url": "https://open.library.okstate.edu/datastructures/"
+        },
+        {
+          "format": "PDF",
+          "url": "https://open.library.okstate.edu/datastructures/"
+        },
+        {
+          "format": "Online",
+          "url": "https://open.library.okstate.edu/datastructures/"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2026
+    },
+    {
+      "catalogId": 2152,
+      "apiUrl": "https://open.umn.edu/opentextbooks/textbooks/2152.json",
+      "sourcePage": "https://open.umn.edu/opentextbooks/textbooks/quantum-computing",
+      "verifiedHeading": "Quantum Computing",
+      "verifiedAt": "2026-12-13T22:17:18.250Z",
+      "coverUrl": "https://open.umn.edu/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NDI5MDEsInB1ciI6ImJsb2JfaWQifX0=--4ce8a2e4ff00b5d02eded0418bb9b202bbf64d51/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiNDkweDEwMDAifSwicHVyIjoidmFyaWF0aW9uIn19--421ab82856ce4ced5bdaa37f96bcb9060315a4c7/Screenshot%202026-11-11%20at%2011.31.51%E2%80%AFAM.png?disposition=inline",
+      "coverMime": "image/webp",
+      "coverStatus": 200,
+      "coverPrefixSha256": "bc9235708a12f068fdbcd0b446055807e3502f75db36d3ce44b96af860c87e65",
+      "bookLicense": "Attribution-NonCommercial-ShareAlike",
+      "metadataLicense": "CC0",
+      "publishers": [
+        "Kallipos Open Academic Editions"
+      ],
+      "readingLinks": [
+        {
+          "format": "PDF",
+          "url": "https://repository.kallipos.gr/handle/11419/15552?&locale=en"
+        }
+      ],
+      "descriptionPolicy": "Source catalog description, HTML removed; long descriptions shortened at a sentence boundary. No model-generated metadata.",
+      "sourceCopyrightYear": 2026
+    }
+  ],
+  "rejected": [
+    {
+      "id": "441",
+      "title": "Java with BlueJ Part 2",
+      "reason": "Missing or placeholder cover"
+    },
+    {
+      "id": "1355",
+      "title": "Computer Systems Security: Planning for Success",
+      "reason": "Missing or placeholder cover"
+    },
+    {
+      "id": "1952",
+      "title": "Beyond Coding",
+      "reason": "Missing or placeholder cover"
+    },
+    {
+      "id": "1966",
+      "title": "Programming Differential Privacy",
+      "reason": "Missing or placeholder cover"
+    }
+  ],
+  "yearPolicy": "Publication year left blank: source provides copyright year, preserved in provenance, not a verified publication year."
+}

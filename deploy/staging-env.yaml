@@ -1,0 +1,5 @@
+BOOK_ONLY: "true"
+NG_ALLOWED_HOSTS: "YOUR_ALTERNATE_CLOUD_RUN_HOST,YOUR_CLOUD_RUN_HOST"
+DB_HOST: "/cloudsql/YOUR_GCP_PROJECT_ID:southamerica-east1:book-catalog-staging"
+DB_USER: "book_reader"
+DB_NAME: "books"

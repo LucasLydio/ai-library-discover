@@ -1,0 +1,332 @@
+{
+  "model": "text-embedding-3-small",
+  "paidCalls": 0,
+  "results": [
+    {
+      "id": "ai-user-report",
+      "query": "i wanna know more about AI",
+      "expectedIds": [
+        "ai-foundations-computational-agents-3",
+        "deep-learning-goodfellow",
+        "hands-on-machine-learning-3",
+        "interpretable-machine-learning",
+        "dive-into-deep-learning",
+        "otl-1516"
+      ],
+      "status": "ok",
+      "coverage": {
+        "total": 94,
+        "indexed": 94
+      },
+      "matches": [
+        {
+          "title": "Artificial Intelligence: Foundations of Computational Agents (Third Edition)",
+          "sourceId": "ai-foundations-computational-agents-3",
+          "similarity": 0.4504,
+          "expected": true
+        },
+        {
+          "title": "Deep Learning",
+          "sourceId": "deep-learning-goodfellow",
+          "similarity": 0.3639,
+          "expected": true
+        },
+        {
+          "title": "Interpretable Machine Learning",
+          "sourceId": "interpretable-machine-learning",
+          "similarity": 0.3454,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "ai-overview",
+      "query": "Recommend books about artificial intelligence and machine learning",
+      "expectedIds": [
+        "ai-foundations-computational-agents-3",
+        "deep-learning-goodfellow",
+        "hands-on-machine-learning-3",
+        "interpretable-machine-learning",
+        "dive-into-deep-learning",
+        "otl-1516"
+      ],
+      "status": "ok",
+      "coverage": {
+        "total": 94,
+        "indexed": 94
+      },
+      "matches": [
+        {
+          "title": "Artificial Intelligence: Foundations of Computational Agents (Third Edition)",
+          "sourceId": "ai-foundations-computational-agents-3",
+          "similarity": 0.5449,
+          "expected": true
+        },
+        {
+          "title": "Dive into Deep Learning",
+          "sourceId": "dive-into-deep-learning",
+          "similarity": 0.5097,
+          "expected": true
+        },
+        {
+          "title": "The Shallow and the Deep: A biased introduction to neural networks and old school machine learning",
+          "sourceId": "otl-1516",
+          "similarity": 0.4919,
+          "expected": true
+        },
+        {
+          "title": "Deep Learning",
+          "sourceId": "deep-learning-goodfellow",
+          "similarity": 0.4906,
+          "expected": true
+        },
+        {
+          "title": "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow (Third Edition)",
+          "sourceId": "hands-on-machine-learning-3",
+          "similarity": 0.4818,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "design-patterns",
+      "query": "I want to learn software design patterns and object-oriented design",
+      "expectedIds": [
+        "gof-design-patterns",
+        "game-programming-patterns",
+        "head-first-design-patterns-2",
+        "learning-js-design-patterns-2",
+        "otl-618",
+        "otl-842"
+      ],
+      "status": "ok",
+      "coverage": {
+        "total": 94,
+        "indexed": 94
+      },
+      "matches": [
+        {
+          "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+          "sourceId": "gof-design-patterns",
+          "similarity": 0.5818,
+          "expected": true
+        },
+        {
+          "title": "Head First Design Patterns (Second Edition)",
+          "sourceId": "head-first-design-patterns-2",
+          "similarity": 0.5641,
+          "expected": true
+        },
+        {
+          "title": "Learning JavaScript Design Patterns (Second Edition)",
+          "sourceId": "learning-js-design-patterns-2",
+          "similarity": 0.5437,
+          "expected": true
+        },
+        {
+          "title": "Blueprints: Creating, Describing, and Implementing Designs for Larger-scale Software Projects",
+          "sourceId": "otl-842",
+          "similarity": 0.5312,
+          "expected": true
+        },
+        {
+          "title": "Object-Oriented Reengineering Patterns",
+          "sourceId": "otl-618",
+          "similarity": 0.517,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "clean-code",
+      "query": "How can I write clean maintainable code and refactor legacy software?",
+      "expectedIds": [
+        "clean-code-martin",
+        "clean-architecture-martin",
+        "refactoring-fowler-2",
+        "working-effectively-legacy-code",
+        "otl-618"
+      ],
+      "status": "ok",
+      "coverage": {
+        "total": 94,
+        "indexed": 94
+      },
+      "matches": [
+        {
+          "title": "Working Effectively with Legacy Code",
+          "sourceId": "working-effectively-legacy-code",
+          "similarity": 0.5317,
+          "expected": true
+        },
+        {
+          "title": "Object-Oriented Reengineering Patterns",
+          "sourceId": "otl-618",
+          "similarity": 0.4809,
+          "expected": true
+        },
+        {
+          "title": "Refactoring: Improving the Design of Existing Code (Second Edition)",
+          "sourceId": "refactoring-fowler-2",
+          "similarity": 0.4567,
+          "expected": true
+        },
+        {
+          "title": "Clean Code: A Handbook of Agile Software Craftsmanship",
+          "sourceId": "clean-code-martin",
+          "similarity": 0.4534,
+          "expected": true
+        },
+        {
+          "title": "Clean Architecture: A Craftsman's Guide to Software Structure and Design",
+          "sourceId": "clean-architecture-martin",
+          "similarity": 0.441,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "entrepreneurship",
+      "query": "I want to start a business and validate my startup idea",
+      "expectedIds": [
+        "lean-startup-ries",
+        "zero-to-one",
+        "entrepreneurship-innovation-toolkit"
+      ],
+      "status": "ok",
+      "coverage": {
+        "total": 94,
+        "indexed": 94
+      },
+      "matches": [
+        {
+          "title": "Entrepreneurship and Innovation Toolkit",
+          "sourceId": "entrepreneurship-innovation-toolkit",
+          "similarity": 0.4101,
+          "expected": true
+        },
+        {
+          "title": "The Lean Startup",
+          "sourceId": "lean-startup-ries",
+          "similarity": 0.4019,
+          "expected": true
+        },
+        {
+          "title": "Zero to One",
+          "sourceId": "zero-to-one",
+          "similarity": 0.3623,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "python-automation",
+      "query": "I want a beginner-friendly book about automating everyday tasks with Python",
+      "expectedIds": [
+        "automate-boring-stuff-v3",
+        "otl-336",
+        "otl-581",
+        "think-python-v3",
+        "otl-1879"
+      ],
+      "status": "ok",
+      "coverage": {
+        "total": 94,
+        "indexed": 94
+      },
+      "matches": [
+        {
+          "title": "Automate the Boring Stuff with Python (Third Edition)",
+          "sourceId": "automate-boring-stuff-v3",
+          "similarity": 0.6209,
+          "expected": true
+        },
+        {
+          "title": "Python for Everybody: Exploring Data Using Python 3",
+          "sourceId": "otl-336",
+          "similarity": 0.4751,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "git",
+      "query": "I want to learn Git branching and collaborate with a team",
+      "expectedIds": [
+        "pro-git-v2"
+      ],
+      "status": "ok",
+      "coverage": {
+        "total": 94,
+        "indexed": 94
+      },
+      "matches": [
+        {
+          "title": "Pro Git (Second Edition)",
+          "sourceId": "pro-git-v2",
+          "similarity": 0.5069,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "networking",
+      "query": "I want to understand computer networks and internet protocols",
+      "expectedIds": [
+        "otl-352",
+        "otl-353",
+        "otl-771",
+        "otl-1694"
+      ],
+      "status": "ok",
+      "coverage": {
+        "total": 94,
+        "indexed": 94
+      },
+      "matches": [
+        {
+          "title": "Computer Networking : Principles, Protocols and Practice",
+          "sourceId": "otl-352",
+          "similarity": 0.5404,
+          "expected": true
+        },
+        {
+          "title": "An Introduction to Computer Networks",
+          "sourceId": "otl-353",
+          "similarity": 0.5012,
+          "expected": true
+        },
+        {
+          "title": "Computer Networks: A Systems Approach",
+          "sourceId": "otl-771",
+          "similarity": 0.4681,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "outside-catalog-cooking",
+      "query": "I want sourdough bread baking recipes for my kitchen",
+      "expectedIds": [],
+      "expectEmpty": true,
+      "status": "no_match",
+      "coverage": {
+        "total": 94,
+        "indexed": 94
+      },
+      "matches": []
+    },
+    {
+      "id": "outside-catalog-fiction",
+      "query": "Recommend a romantic fantasy novel with dragons and princesses",
+      "expectedIds": [],
+      "expectEmpty": true,
+      "status": "no_match",
+      "coverage": {
+        "total": 94,
+        "indexed": 94
+      },
+      "matches": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {"id":"ai-user-report","query":"i wanna know more about AI","expectedIds":["ai-foundations-computational-agents-3","deep-learning-goodfellow","hands-on-machine-learning-3","interpretable-machine-learning","dive-into-deep-learning","otl-1516"]},
+  {"id":"ai-overview","query":"Recommend books about artificial intelligence and machine learning","expectedIds":["ai-foundations-computational-agents-3","deep-learning-goodfellow","hands-on-machine-learning-3","interpretable-machine-learning","dive-into-deep-learning","otl-1516"]},
+  {"id":"design-patterns","query":"I want to learn software design patterns and object-oriented design","expectedIds":["gof-design-patterns","game-programming-patterns","head-first-design-patterns-2","learning-js-design-patterns-2","otl-618","otl-842"]},
+  {"id":"clean-code","query":"How can I write clean maintainable code and refactor legacy software?","expectedIds":["clean-code-martin","clean-architecture-martin","refactoring-fowler-2","working-effectively-legacy-code","otl-618"]},
+  {"id":"entrepreneurship","query":"I want to start a business and validate my startup idea","expectedIds":["lean-startup-ries","zero-to-one","entrepreneurship-innovation-toolkit"]},
+  {"id":"python-automation","query":"I want a beginner-friendly book about automating everyday tasks with Python","expectedIds":["automate-boring-stuff-v3","otl-336","otl-581","think-python-v3","otl-1879"]},
+  {"id":"git","query":"I want to learn Git branching and collaborate with a team","expectedIds":["pro-git-v2"]},
+  {"id":"networking","query":"I want to understand computer networks and internet protocols","expectedIds":["otl-352","otl-353","otl-771","otl-1694"]},
+  {"id":"outside-catalog-cooking","query":"I want sourdough bread baking recipes for my kitchen","expectedIds":[],"expectEmpty":true},
+  {"id":"outside-catalog-fiction","query":"Recommend a romantic fantasy novel with dragons and princesses","expectedIds":[],"expectEmpty":true}
+]

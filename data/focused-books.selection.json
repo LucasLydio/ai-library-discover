@@ -1,0 +1,270 @@
+[
+  {
+    "id": "gof-design-patterns",
+    "category": "Design patterns",
+    "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+    "author": "Erich Gamma; Richard Helm; Ralph Johnson; John Vlissides",
+    "isbn": "9780201633610",
+    "year": 1994,
+    "description": "A reference to 23 reusable object-oriented design patterns, grouped into creational, structural, and behavioral families. Explains their trade-offs, collaborations, and use in designing flexible software.",
+    "subjects": [
+      "Design patterns",
+      "Object-oriented design",
+      "Software architecture"
+    ],
+    "sourceUrl": "https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610",
+    "coverUrl": "https://www.informit.com/ShowCover.aspx?isbn=9780201633610&type=f",
+    "access": "Commercial publisher listing"
+  },
+  {
+    "id": "game-programming-patterns",
+    "category": "Design patterns",
+    "title": "Game Programming Patterns",
+    "author": "Robert Nystrom",
+    "isbn": "9780990582908",
+    "description": "Explores software patterns through game-engine problems, including game loops, object pools, event queues, state machines, and component systems. Useful for developers balancing maintainability and performance.",
+    "subjects": [
+      "Design patterns",
+      "Game development",
+      "Software design"
+    ],
+    "sourceUrl": "https://gameprogrammingpatterns.com/",
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9780990582908-L.jpg?default=false",
+    "access": "Free online text from author; commercial print edition"
+  },
+  {
+    "id": "head-first-design-patterns-2",
+    "category": "Design patterns",
+    "title": "Head First Design Patterns (Second Edition)",
+    "sourceTitle": "Head First Design Patterns",
+    "author": "Eric Freeman; Elisabeth Robson",
+    "isbn": "9781492077992",
+    "year": 2020,
+    "description": "An example-driven introduction to object-oriented design principles and patterns using Java. Covers strategies, observers, factories, decorators, adapters, and the reasoning behind choosing composition and loose coupling.",
+    "subjects": [
+      "Design patterns",
+      "Java",
+      "Object-oriented programming"
+    ],
+    "sourceUrl": "https://www.oreilly.com/library/view/head-first-design/9781492077992/",
+    "coverUrl": "https://learning.oreilly.com/library/cover/9781492077992/250w/",
+    "access": "Commercial publisher listing",
+    "webVerified": true
+  },
+  {
+    "id": "learning-js-design-patterns-2",
+    "category": "Design patterns",
+    "title": "Learning JavaScript Design Patterns (Second Edition)",
+    "sourceTitle": "Learning JavaScript Design Patterns",
+    "author": "Addy Osmani",
+    "year": 2023,
+    "description": "Applies design patterns to modern JavaScript and React applications. Connects modules and classic object-oriented patterns with component architecture, rendering approaches, and web performance considerations.",
+    "subjects": [
+      "Design patterns",
+      "JavaScript",
+      "React",
+      "Web architecture"
+    ],
+    "sourceUrl": "https://addyosmani.com/javascript-design-patterns/",
+    "coverUrl": "https://m.media-amazon.com/images/I/81LpyFBbo8L._SL1500_.jpg",
+    "access": "Author listing with free preview; commercial full edition"
+  },
+  {
+    "id": "ai-foundations-computational-agents-3",
+    "category": "AI",
+    "title": "Artificial Intelligence: Foundations of Computational Agents (Third Edition)",
+    "sourceTitle": "Artificial Intelligence: Foundations of Computational Agents",
+    "author": "David L. Poole; Alan K. Mackworth",
+    "isbn": "9781009258197",
+    "year": 2023,
+    "description": "Introduces intelligent agents through search, logical reasoning, uncertainty, machine learning, planning, and multiagent interaction. Includes neural networks, causal reasoning, and the social consequences of AI systems.",
+    "subjects": [
+      "AI",
+      "Intelligent agents",
+      "Machine learning",
+      "Reasoning"
+    ],
+    "sourceUrl": "https://artint.info/",
+    "coverUrl": "https://assets.cambridge.org/97810092/58197/cover/9781009258197.jpg",
+    "access": "Free online text from authors; commercial print edition"
+  },
+  {
+    "id": "deep-learning-goodfellow",
+    "category": "AI",
+    "title": "Deep Learning",
+    "author": "Ian Goodfellow; Yoshua Bengio; Aaron Courville",
+    "isbn": "9780262035613",
+    "description": "Develops the mathematical foundations and core methods of deep learning, from optimization and feedforward networks to convolutional models, sequence learning, representation learning, and generative approaches.",
+    "subjects": [
+      "AI",
+      "Deep learning",
+      "Neural networks",
+      "Machine learning"
+    ],
+    "sourceUrl": "https://www.deeplearningbook.org/",
+    "coverUrl": "https://covers.openlibrary.org/b/isbn/9780262035613-L.jpg?default=false",
+    "access": "Free online text from authors; commercial print edition"
+  },
+  {
+    "id": "hands-on-machine-learning-3",
+    "category": "AI",
+    "title": "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow (Third Edition)",
+    "sourceTitle": "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",
+    "author": "Aurélien Géron",
+    "isbn": "9781098125967",
+    "year": 2022,
+    "description": "Builds practical machine-learning workflows in Python using Scikit-Learn, Keras, and TensorFlow. Progresses from data preparation and classical models to neural networks, deployment concerns, and modern deep-learning architectures.",
+    "subjects": [
+      "AI",
+      "Machine learning",
+      "Python",
+      "TensorFlow",
+      "Scikit-learn"
+    ],
+    "sourceUrl": "https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/",
+    "coverUrl": "https://learning.oreilly.com/library/cover/9781098125967/250w/",
+    "access": "Commercial publisher listing",
+    "webVerified": true
+  },
+  {
+    "id": "interpretable-machine-learning",
+    "category": "AI",
+    "title": "Interpretable Machine Learning",
+    "author": "Christoph Molnar",
+    "description": "Explains techniques for understanding predictive models and individual predictions. Covers interpretable models and model-agnostic approaches such as feature importance, partial dependence, local explanations, and their limitations.",
+    "subjects": [
+      "AI",
+      "Explainable AI",
+      "Model interpretation",
+      "Machine learning"
+    ],
+    "sourceUrl": "https://christophm.github.io/interpretable-ml-book/",
+    "coverUrl": "https://christophm.github.io/interpretable-ml-book/images/cover.jpg",
+    "access": "Free online text from author; commercial print edition"
+  },
+  {
+    "id": "clean-code-martin",
+    "category": "Clean code",
+    "title": "Clean Code: A Handbook of Agile Software Craftsmanship",
+    "author": "Robert C. Martin",
+    "isbn": "9780132350884",
+    "year": 2008,
+    "description": "Examines readable and maintainable code through naming, functions, error handling, testing, and incremental improvement. Uses concrete examples to discuss software craftsmanship and the habits behind understandable implementations.",
+    "subjects": [
+      "Clean code",
+      "Software craftsmanship",
+      "Refactoring",
+      "Testing"
+    ],
+    "sourceUrl": "https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780132350884",
+    "coverUrl": "https://www.informit.com/ShowCover.aspx?isbn=9780132350884&type=f",
+    "access": "Commercial publisher listing"
+  },
+  {
+    "id": "clean-architecture-martin",
+    "category": "Clean code",
+    "title": "Clean Architecture: A Craftsman's Guide to Software Structure and Design",
+    "author": "Robert C. Martin",
+    "isbn": "9780134494166",
+    "year": 2017,
+    "description": "Explores software boundaries, dependency direction, component design, and architectural decisions that keep business rules independent of frameworks and infrastructure. Connects SOLID principles with maintainable application structure.",
+    "subjects": [
+      "Clean code",
+      "Clean architecture",
+      "SOLID",
+      "Software architecture"
+    ],
+    "sourceUrl": "https://www.informit.com/store/clean-architecture-a-craftsmans-guide-to-software-structure-9780134494166",
+    "coverUrl": "https://www.informit.com/ShowCover.aspx?isbn=9780134494166&type=f",
+    "access": "Commercial publisher listing"
+  },
+  {
+    "id": "refactoring-fowler-2",
+    "category": "Clean code",
+    "title": "Refactoring: Improving the Design of Existing Code (Second Edition)",
+    "sourceTitle": "Refactoring",
+    "author": "Martin Fowler",
+    "isbn": "9780134757599",
+    "description": "Presents small, behavior-preserving transformations for improving existing software. Uses JavaScript examples to connect code smells, automated tests, safe changes, and a systematic catalog of refactoring techniques.",
+    "subjects": [
+      "Clean code",
+      "Refactoring",
+      "JavaScript",
+      "Testing"
+    ],
+    "sourceUrl": "https://martinfowler.com/books/refactoring.html",
+    "coverUrl": "https://martinfowler.com/books/refact2.jpg",
+    "access": "Author listing for commercial book"
+  },
+  {
+    "id": "working-effectively-legacy-code",
+    "category": "Clean code",
+    "title": "Working Effectively with Legacy Code",
+    "author": "Michael Feathers",
+    "isbn": "9780132931779",
+    "year": 2004,
+    "description": "Shows how to change existing code safely when tests are missing or dependencies obstruct development. Introduces seams, characterization tests, and dependency-breaking techniques for bringing legacy systems under control.",
+    "subjects": [
+      "Clean code",
+      "Legacy systems",
+      "Testing",
+      "Refactoring"
+    ],
+    "sourceUrl": "https://www.informit.com/store/working-effectively-with-legacy-code-9780132931779",
+    "coverUrl": "https://www.informit.com/ShowCover.aspx?isbn=9780132931779&type=f",
+    "access": "Commercial publisher listing"
+  },
+  {
+    "id": "lean-startup-ries",
+    "category": "Entrepreneurship",
+    "title": "The Lean Startup",
+    "author": "Eric Ries",
+    "isbn": "9780307887917",
+    "year": 2011,
+    "description": "Describes an experimental approach to creating products under uncertainty. Introduces minimum viable products, validated learning, innovation accounting, and build-measure-learn cycles for testing startup assumptions.",
+    "subjects": [
+      "Entrepreneurship",
+      "Startups",
+      "Product discovery",
+      "Lean startup"
+    ],
+    "sourceUrl": "https://www.penguinrandomhouse.com/books/210088/the-lean-startup-by-eric-ries/9780307887917/",
+    "coverUrl": "https://images2.penguinrandomhouse.com/cover/9780307887917",
+    "access": "Commercial publisher listing"
+  },
+  {
+    "id": "zero-to-one",
+    "category": "Entrepreneurship",
+    "title": "Zero to One",
+    "author": "Peter Thiel; Blake Masters",
+    "isbn": "9780804139304",
+    "year": 2014,
+    "description": "Discusses building new businesses around distinctive products rather than copying existing competitors. Examines technology, market selection, differentiation, teams, and the strategic assumptions behind durable startups.",
+    "subjects": [
+      "Entrepreneurship",
+      "Startups",
+      "Innovation",
+      "Business strategy"
+    ],
+    "sourceUrl": "https://www.penguinrandomhouse.com/books/234730/zero-to-one-by-peter-thiel-with-blake-masters/9780804139304/",
+    "coverUrl": "https://images3.penguinrandomhouse.com/cover/9780804139304",
+    "access": "Commercial publisher listing"
+  },
+  {
+    "id": "entrepreneurship-innovation-toolkit",
+    "category": "Entrepreneurship",
+    "title": "Entrepreneurship and Innovation Toolkit",
+    "author": "Lee A. Swanson",
+    "description": "An openly licensed toolkit for understanding entrepreneurship and developing business ideas. Explores opportunity recognition, innovation, business models, planning, and the practical work involved in starting a venture.",
+    "subjects": [
+      "Entrepreneurship",
+      "Innovation",
+      "Business models",
+      "Business planning"
+    ],
+    "sourceUrl": "https://open.umn.edu/opentextbooks/textbooks/entrepreneurship-and-innovation-toolkit",
+    "coverSelector": "img[alt^=\"Read more about\"]",
+    "access": "Open textbook; source lists its license",
+    "authorEvidence": "Swanson"
+  }
+]
