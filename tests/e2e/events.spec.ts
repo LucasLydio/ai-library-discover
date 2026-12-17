@@ -2,8 +2,11 @@ import { test, expect } from '@playwright/test';
 test('recommendations and navigation work without errors', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message)); page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   await page.goto('/legacy/events'); await page.getByLabel('WHAT ARE YOU CURIOUS ABOUT?').fill('performance'); await page.getByRole('button', { name: 'Find my fit' }).click(); await expect(page.getByRole('status')).toContainText('Matching events');
-  await page.getByLabel('Suggested events').getByRole('link', { name: /Web Performance Meetup/ }).click(); await expect(page.getByRole('heading', { name: 'Web Performance Meetup' })).toBeVisible();
-  await expect(page).toHaveTitle('Web Performance Meetup | Gather'); await page.reload(); await expect(page.getByRole('heading', { name: 'Web Performance Meetup' })).toHaveCount(1); expect(errors).toEqual([]);
+  await page.getByLabel('Suggested events').getByRole('link', { name: /Web Performance Meetup/ }).click();
+  await expect(page).toHaveURL('/legacy/events/web-performance-meetup');
+  const detailHeading = page.getByRole('heading', { level: 1, name: 'Web Performance Meetup', exact: true });
+  await expect(detailHeading).toBeVisible();
+  await expect(page).toHaveTitle('Web Performance Meetup | Gather'); await page.reload(); await expect(detailHeading).toHaveCount(1); expect(errors).toEqual([]);
 });
 test('direct event pages work without JavaScript', async ({ browser }) => { const context = await browser.newContext({ javaScriptEnabled: false }); const page = await context.newPage(); await page.goto('/legacy/events/angular-workshop'); await expect(page.getByRole('heading', { name: 'Angular Workshop' })).toBeVisible(); await context.close(); });
 test('mobile listing has no horizontal overflow', async ({ page }) => { await page.setViewportSize({ width: 375, height: 812 }); await page.goto('/legacy/events'); expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true); });
