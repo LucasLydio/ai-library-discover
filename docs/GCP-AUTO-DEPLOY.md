@@ -88,9 +88,14 @@ Set these repository/environment **variables**, not arbitrary shell command stri
 | `GCP_WORKER_ACCOUNT` | Indexing runtime service-account email |
 | `GCP_MIGRATION_ACCOUNT` | Migration runtime service-account email |
 
-The Cloud Run default and candidate hosts are added to Angular's host allowlist;
-reader/admin POST requests still require the exact canonical `PUBLIC_ORIGIN`.
-Use the canonical URL to sign in. The candidate URL is for non-mutating release checks.
+All URLs advertised by Cloud Run (both hashed and project-number formats) and their
+candidate hosts are added to Angular's exact host allowlist. Alternate page URLs
+redirect to the canonical `PUBLIC_ORIGIN`, preserving path/query, so sign-in always
+uses the correct cookie and CSRF origin. Reader/admin POST requests still require
+that exact origin. Candidate URLs are not redirected: release checks must exercise
+the candidate revision itself. Missing advertised URL inventory stops deployment
+instead of silently generating an incomplete allowlist. Both public URL formats
+are checked after promotion.
 
 ## Automatic queue processing on GCP
 
