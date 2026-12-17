@@ -61,6 +61,8 @@ export function registerBookSearch(app, env = process.env, injected = {}) {
       res.status(400).json({ error: 'Enter your email and password' }); return;
     }
     let lease;
+    let response;
+    let status = 200;
     try {
       lease = await reserveUsage(auth, { operation: 'login', principal: hashToken(email), buckets: [
         { key: 'login:global', seconds: 60, limit: 20 },
@@ -68,15 +70,20 @@ export function registerBookSearch(app, env = process.env, injected = {}) {
       ] });
       const { rows: [reader] } = await auth.query('SELECT id,password_hash,enabled FROM reader_accounts WHERE email=$1', [email]);
       const valid = await verifyPassword(password, reader?.password_hash);
-      if (!reader?.enabled || !valid) { res.status(401).json({ error: 'Invalid email or password' }); return; }
-      const token = randomBytes(32).toString('hex'), csrf = randomBytes(32).toString('hex');
-      const old = await session(req);
-      if (old) await auth.query('DELETE FROM reader_sessions WHERE token_hash=$1', [old.tokenHash]);
-      await auth.query('DELETE FROM reader_sessions WHERE expires_at<=now()');
-      await auth.query(`INSERT INTO reader_sessions VALUES($1,$2,$3,now()+interval '8 hours')`, [hashToken(token), reader.id, csrf]);
-      res.cookie(cookieName, token, { ...cookieOptions, maxAge: 8 * 60 * 60 * 1000 });
-      res.json({ authenticated: true, email, csrfToken: csrf, quota: await quota(reader.id) });
+      if (!reader?.enabled || !valid) {
+        status = 401;
+        response = { error: 'Invalid email or password' };
+      } else {
+        const token = randomBytes(32).toString('hex'), csrf = randomBytes(32).toString('hex');
+        const old = await session(req);
+        if (old) await auth.query('DELETE FROM reader_sessions WHERE token_hash=$1', [old.tokenHash]);
+        await auth.query('DELETE FROM reader_sessions WHERE expires_at<=now()');
+        await auth.query(`INSERT INTO reader_sessions VALUES($1,$2,$3,now()+interval '8 hours')`, [hashToken(token), reader.id, csrf]);
+        res.cookie(cookieName, token, { ...cookieOptions, maxAge: 8 * 60 * 60 * 1000 });
+        response = { authenticated: true, email, csrfToken: csrf, quota: await quota(reader.id) };
+      }
     } finally { await releaseUsage(auth, lease); }
+    res.status(status).json(response);
   });
   router.post('/logout', async (req, res) => {
     const current = await session(req);
@@ -91,6 +98,7 @@ export function registerBookSearch(app, env = process.env, injected = {}) {
     if (req.get('x-csrf-token') !== current.csrf_token) { res.status(403).json({ error: 'Session verification failed' }); return; }
     try { validateSearch(req.body?.query, 5); } catch { res.status(400).json({ error: 'Describe your book in 3-500 characters' }); return; }
     let lease;
+    let response;
     try {
       const guardedProvider = { model: provider.model, embed: async input => {
         lease = await reserveUsage(auth, { operation: 'search', principal: current.reader_id, buckets: [
@@ -110,8 +118,9 @@ export function registerBookSearch(app, env = process.env, injected = {}) {
         await auth.query(`INSERT INTO reader_searches(id,reader_id,query,model,policy_version,result_slugs,result_snapshot)
           VALUES($1,$2,$3,$4,$5,$6,$7::jsonb)`,[searchId,current.reader_id,req.body.query.trim(),provider.model,relevancePolicy.version,result.books.map(b=>b.slug),JSON.stringify(snapshot)]);
       }
-      res.json({ ...result, searchId, quota: await quota(current.reader_id) });
+      response = { ...result, searchId, quota: await quota(current.reader_id) };
     } finally { await releaseUsage(auth, lease); }
+    res.json(response);
   });
   router.post('/feedback', async (req,res) => {
     const current=await session(req);
@@ -123,6 +132,8 @@ export function registerBookSearch(app, env = process.env, injected = {}) {
       res.status(400).json({error:'Invalid feedback'});return;
     }
     let lease;
+    let response;
+    let status = 200;
     try {
       lease=await reserveUsage(auth,{operation:'feedback',principal:current.reader_id,concurrency:4,buckets:[
         {key:'feedback:global:minute',seconds:60,limit:120},
@@ -132,9 +143,14 @@ export function registerBookSearch(app, env = process.env, injected = {}) {
         SELECT id,$3::text,$4::text FROM reader_searches WHERE id=$1 AND reader_id=$2 AND expires_at>now() AND $3::text=ANY(result_slugs)
         ON CONFLICT(search_id,book_slug) DO UPDATE SET verdict=EXCLUDED.verdict,updated_at=now()
         RETURNING verdict`,[searchId,current.reader_id,bookSlug,verdict]);
-      if(!saved.rowCount){res.status(404).json({error:'Recommendation not found or no longer available for feedback'});return;}
-      res.json({saved:true,verdict:saved.rows[0].verdict});
+      if(!saved.rowCount){
+        status = 404;
+        response = {error:'Recommendation not found or no longer available for feedback'};
+      } else {
+        response = {saved:true,verdict:saved.rows[0].verdict};
+      }
     }finally{await releaseUsage(auth,lease);}
+    res.status(status).json(response);
   });
   router.use(async (error, req, res, _next) => {
     let currentQuota;
