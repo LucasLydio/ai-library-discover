@@ -1,0 +1,54 @@
+<section class="admin-page">
+  <a class="back" routerLink="/">← Back to the library</a>
+  <p class="eyebrow">CATALOG MANAGEMENT</p>
+  <h1>Grow the shelves.</h1>
+  <p class="lead">Import real books, then follow their progress into discovery.</p>
+  @if (!reader.session().authenticated) {
+    <form class="panel" (ngSubmit)="login()">
+      <h2>Administrator sign-in</h2>
+      <label>Email<input type="email" name="email" autocomplete="username" required maxlength="254" [(ngModel)]="email"></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" required maxlength="256" [(ngModel)]="password"></label>
+      <button type="submit" [disabled]="pending()">Sign in</button>
+    </form>
+  } @else if (!reader.session().isAdmin) {
+    <p class="panel">Your account can discover books but does not have permission to import them.</p>
+  } @else {
+    <form class="panel" (ngSubmit)="validate()">
+      <h2>1. Preview your CSV</h2>
+      <p>Up to 100 books and 1 MB. Required columns: title, author, description. Existing books are skipped, not overwritten.</p>
+      <label>Catalog source<input name="source" required maxlength="120" [(ngModel)]="source" (ngModelChange)="invalidate()" [disabled]="pending()" placeholder="For example: Official publisher catalog"></label>
+      <label>Book CSV<input type="file" accept=".csv,text/csv" (change)="chooseFile($event)" [disabled]="pending()"></label>
+      <button type="submit" [disabled]="pending()">{{ pending() ? 'Working…' : 'Preview books' }}</button>
+      <p class="hint">Indexing sends book metadata to the embedding provider and uses API credit. Upload only material you are authorized to share.</p>
+    </form>
+    @if (preview(); as result) {
+      <div class="panel">
+        <h2>2. Confirm import</h2>
+        <p>{{ result.total }} valid records · {{ result.duplicates }} already present · {{ result.total-result.duplicates }} new</p>
+        <ul class="preview-list">
+          @for (book of result.records; track $index) {
+            <li><strong>{{ book.title }}</strong> — {{ book.author }} <span>{{ book.duplicate ? 'Already present' : 'New' }}</span></li>
+          }
+        </ul>
+        <button type="button" (click)="import()" [disabled]="pending()">Import and queue indexing</button>
+      </div>
+    }
+    <div class="jobs">
+      <h2>Recent imports</h2>
+      <p class="hint">Status refreshes every five seconds. Indexing starts when the worker next checks the queue.</p>
+      @for (job of jobs(); track job.id) {
+        <article class="panel">
+          <h3>{{ job.source }}</h3><p class="state">{{ job.state }}</p>
+          <p>{{ job.inserted }} imported · {{ job.skipped }} skipped · {{ job.ready }} indexed · {{ job.failed }} failed</p>
+          @if (job.errorCode) {
+            <p>{{ job.errorCode === 'index_daily_limit' ? 'Daily indexing allowance reached. Retry after midnight UTC.' : 'Indexing stopped. Check the worker configuration or provider before retrying.' }}</p>
+          }
+          @if (job.state === 'failed' && job.attempts < 3) {
+            <button type="button" (click)="retry(job)" [disabled]="pending()">Retry indexing ({{ 3-job.attempts }} left)</button>
+          }
+        </article>
+      } @empty { <p>No imports yet.</p> }
+    </div>
+  }
+  <p role="status" aria-live="polite" class="message">{{ message() }}</p>
+</section>

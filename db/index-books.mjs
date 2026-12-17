@@ -4,14 +4,15 @@ import { loadLocalIndexingEnv } from './local-indexing-env.mjs';
 import { bookContent, contentHash, createEmbeddingProvider } from './embedding-provider.mjs';
 
 // A session lock prevents overlapping jobs. No DB transaction is held during network calls.
-export async function indexBooks(client, provider, limit = 20) {
+export async function indexBooks(client, provider, limit = 20, bookIds = null) {
   if (!Number.isInteger(limit) || limit < 1 || limit > 1000) throw new Error('limit must be 1-1000');
   const lock = await client.query('SELECT pg_try_advisory_lock(713821) AS acquired');
   if (!lock.rows[0].acquired) throw new Error('Another indexing job is running');
   const summary = { ready: 0, failed: 0, stale: 0 };
   try {
     const { rows } = await client.query(`SELECT b.* FROM books b LEFT JOIN book_embeddings e ON e.book_id=b.id
-      WHERE b.indexing_status <> 'ready' OR e.book_id IS NULL OR e.model <> $1 ORDER BY b.id LIMIT $2`, [provider.model, limit]);
+      WHERE (b.indexing_status <> 'ready' OR e.book_id IS NULL OR e.model <> $1)
+      AND ($3::bigint[] IS NULL OR b.id=ANY($3::bigint[])) ORDER BY b.id LIMIT $2`, [provider.model, limit, bookIds]);
     for (const book of rows) {
       const content = bookContent(book);
       try {

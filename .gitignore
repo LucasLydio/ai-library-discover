@@ -59,6 +59,7 @@ Thumbs.db
 *credentials*.json
 *service-account*.json
 application_default_credentials.json
+gha-creds-*.json
 .config/gcloud/
 
 # Local logs, backups and database exports (source migrations remain included)

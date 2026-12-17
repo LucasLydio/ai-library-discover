@@ -17,6 +17,17 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  worker:
+    profiles: ["admin"]
+    build: .
+    command: ["node", "db/catalog-worker.mjs", "--watch"]
+    env_file:
+      - ./.env.worker.compose
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
   db:
     image: pgvector/pgvector:pg16
     ports:

@@ -307,6 +307,12 @@ Additional scripts under [tests/manual/](tests/manual/) cover layout, quota and 
 
 ## Deployment status and next steps
 
+The optional [administrator import workflow](docs/ADMIN-IMPORT.md) adds CSV preview,
+duplicate-safe imports, a durable automatic-indexing queue and restricted worker.
+The [CI-gated deployment guide](docs/GCP-AUTO-DEPLOY.md) describes the implemented
+main-branch release pipeline and the one-time GitHub/GCP configuration required to
+activate it. Adding the workflow alone does not deploy or provision cloud access.
+
 The expanded catalog, protected AI search and feedback are implemented locally. The previously deployed GCP staging catalog remains separate, with the original seven books and AI search disabled; the 94-book catalog and reader/feedback migrations have not been released there.
 
 Cloud templates contain placeholders, not deployable credentials. Use the [deployment runbook](docs/BOOK-DEPLOYMENT.md) and [human GCP guide](docs/GCP-DEPLOYMENT-HUMAN-GUIDE.md) to prepare identities, migrations, Secret Manager configuration and HTTPS deliberately. Local setup helpers are for the Compose database, not staging.

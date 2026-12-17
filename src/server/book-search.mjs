@@ -4,9 +4,12 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { createEmbeddingProvider } from '../../db/embedding-provider.mjs';
 import { searchBooks, validateSearch, relevancePolicy } from '../../db/semantic-search.mjs';
 import { verifyPassword, hashToken, reserveUsage, releaseUsage, readSearchQuota, LimitError } from './reader-security.mjs';
+import { registerCatalogAdmin } from './catalog-admin.mjs';
 
 export function registerBookSearch(app, env = process.env, injected = {}) {
   const enabled = env.ENABLE_AI_SEARCH === 'true';
+  const adminEnabled = env.ENABLE_ADMIN_IMPORT === 'true';
+  if (adminEnabled && !enabled) throw Error('Admin import requires reader authentication');
   if (!enabled) {
     app.get('/api/reader/session', (_req, res) => res.set('Cache-Control', 'no-store').json({ enabled: false }));
     return;
@@ -46,13 +49,14 @@ export function registerBookSearch(app, env = process.env, injected = {}) {
   const session = async req => {
     const token = (req.get('cookie') || '').split(';').map(s => s.trim()).find(s => s.startsWith(`${cookieName}=`))?.slice(cookieName.length + 1);
     if (!token || !/^[a-f0-9]{64}$/.test(token)) return null;
-    const { rows } = await auth.query(`SELECT s.reader_id,s.csrf_token,a.email FROM reader_sessions s
+    const { rows } = await auth.query(`SELECT s.reader_id,s.csrf_token,a.email${adminEnabled ? ',a.is_admin' : ''} FROM reader_sessions s
       JOIN reader_accounts a ON a.id=s.reader_id WHERE s.token_hash=$1 AND s.expires_at>now() AND a.enabled`, [hashToken(token)]);
     return rows[0] ? { ...rows[0], tokenHash: hashToken(token) } : null;
   };
+  registerCatalogAdmin(app,env,{session,auth,admin:injected.admin});
   router.get('/session', async (req, res) => {
     const current = await session(req);
-    res.json({ enabled: true, authenticated: !!current, ...(current ? { email: current.email, csrfToken: current.csrf_token, quota: await quota(current.reader_id) } : {}) });
+    res.json({ enabled: true, authenticated: !!current, ...(current ? { email: current.email, isAdmin: !!current.is_admin, csrfToken: current.csrf_token, quota: await quota(current.reader_id) } : {}) });
   });
   router.post('/login', async (req, res) => {
     const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
@@ -68,7 +72,7 @@ export function registerBookSearch(app, env = process.env, injected = {}) {
         { key: 'login:global', seconds: 60, limit: 20 },
         { key: `login:${hashToken(email)}`, seconds: 900, limit: 5 },
       ] });
-      const { rows: [reader] } = await auth.query('SELECT id,password_hash,enabled FROM reader_accounts WHERE email=$1', [email]);
+      const { rows: [reader] } = await auth.query(`SELECT id,password_hash,enabled${adminEnabled ? ',is_admin' : ''} FROM reader_accounts WHERE email=$1`, [email]);
       const valid = await verifyPassword(password, reader?.password_hash);
       if (!reader?.enabled || !valid) {
         status = 401;
@@ -80,7 +84,7 @@ export function registerBookSearch(app, env = process.env, injected = {}) {
         await auth.query('DELETE FROM reader_sessions WHERE expires_at<=now()');
         await auth.query(`INSERT INTO reader_sessions VALUES($1,$2,$3,now()+interval '8 hours')`, [hashToken(token), reader.id, csrf]);
         res.cookie(cookieName, token, { ...cookieOptions, maxAge: 8 * 60 * 60 * 1000 });
-        response = { authenticated: true, email, csrfToken: csrf, quota: await quota(reader.id) };
+        response = { authenticated: true, email, isAdmin: !!reader.is_admin, csrfToken: csrf, quota: await quota(reader.id) };
       }
     } finally { await releaseUsage(auth, lease); }
     res.status(status).json(response);

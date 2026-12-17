@@ -14,6 +14,7 @@ benchmarks/results
 *credentials*.json
 *service-account*.json
 application_default_credentials.json
+gha-creds-*.json
 deploy/staging-env.local.yaml
 test-results
 playwright-report
