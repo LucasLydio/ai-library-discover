@@ -35,6 +35,7 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run db:init
       - run: npm run test:catalog
+      - run: npm run test:deployment
       - run: node --test tests/unit/catalog-upload.test.mjs
       - run: npm run lint
       - run: npm test -- --watch=false

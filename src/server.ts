@@ -10,6 +10,7 @@ import pg from 'pg';
 import { timingSafeEqual } from 'node:crypto';
 import { rankEvents } from './app/ranking';
 import { registerBookSearch } from './server/book-search.mjs';
+import { registerCanonicalOrigin } from './server/canonical-origin.mjs';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -19,6 +20,7 @@ app.use((_req,res,next)=>{
   res.set({'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin-when-cross-origin','Permissions-Policy':'camera=(), microphone=(), geolocation=()'});
   next();
 });
+registerCanonicalOrigin(app);
 registerBookSearch(app);
 const databaseOptions = process.env['DB_HOST']
   ? { host: process.env['DB_HOST'], user: process.env['DB_USER'], password: process.env['DB_PASS'], database: process.env['DB_NAME'] }

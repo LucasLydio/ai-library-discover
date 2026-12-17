@@ -37,14 +37,8 @@ gcloud run jobs deploy "$worker" "${common[@]}" --image "$image" \
   --set-secrets INDEX_DATABASE_URL=library-index-database-url:latest,OPENAI_API_KEY=library-openai-api-key:latest
 
 # Generate an environment file without evaluating variable contents as shell code.
-export CLOUD_RUN_URL
-CLOUD_RUN_URL=$(gcloud run services describe "$GCP_SERVICE" "${common[@]}" --format='value(status.url)')
-node --input-type=module -e '
-import {writeFileSync} from "node:fs";
-const origin=new URL(process.env.PUBLIC_ORIGIN);
-if(origin.protocol!=="https:"||origin.origin!==process.env.PUBLIC_ORIGIN)throw Error("Invalid public origin");
-const host=new URL(process.env.CLOUD_RUN_URL).hostname;
-writeFileSync("/tmp/library-web-env.json",JSON.stringify({BOOK_ONLY:"true",ENABLE_AI_SEARCH:"true",ENABLE_ADMIN_IMPORT:"true",PUBLIC_ORIGIN:origin.origin,NG_ALLOWED_HOSTS:[origin.hostname,host,`candidate---${host}`].join(","),AI_GLOBAL_DAILY_LIMIT:"50",AI_READER_DAILY_LIMIT:"10"}));'
+gcloud run services describe "$GCP_SERVICE" "${common[@]}" --format=json > /tmp/library-existing-service.json
+node deploy/web-runtime-env.mjs /tmp/library-existing-service.json /tmp/library-web-env.json
 
 gcloud run deploy "$GCP_SERVICE" "${common[@]}" --image "$image" \
   --service-account "$GCP_WEB_ACCOUNT" --set-cloudsql-instances "$GCP_SQL_INSTANCE" \
@@ -57,4 +51,5 @@ candidate=$(node --input-type=module -e 'import{readFileSync}from"node:fs";const
 # No paid searches or private uploads during release verification.
 node deploy/smoke-release.mjs "$candidate"
 gcloud run services update-traffic "$GCP_SERVICE" "${common[@]}" --to-revisions "$revision=100"
+node deploy/smoke-aliases.mjs /tmp/library-web-env.json
 echo "Released $revision. Earlier revisions remain available for rollback."
