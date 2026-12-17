@@ -32,8 +32,18 @@ test('protected search: sessions, CSRF, shared quotas, concurrency, failure and 
       await admin.query('INSERT INTO book_embeddings(book_id,embedding,model,content_hash) VALUES($1,$2,$3,$4)', [book.id,JSON.stringify(Array(1536).fill(0.1)),'test-model','0'.repeat(64)]);
       let calls = 0, fail = false;
       const provider = { model: 'test-model', embed: async () => { calls++; if (fail) throw Error('private provider response'); return Array(1536).fill(0.1); } };
+      const auth = {
+        connect: () => pool.connect(),
+        query: async (text, values) => {
+          // Expose the response/cleanup race even when the local database is fast.
+          if (text === 'DELETE FROM ai_request_leases WHERE id=$1') {
+            await new Promise(resolve => setTimeout(resolve, 100));
+          }
+          return pool.query(text, values);
+        },
+      };
       const app = express();
-      registerBookSearch(app, { ENABLE_AI_SEARCH: 'true', PUBLIC_ORIGIN: 'http://localhost:8088', AUTH_DATABASE_URL: 'test', SEARCH_DATABASE_URL: 'test', AI_GLOBAL_DAILY_LIMIT: '2', AI_READER_DAILY_LIMIT: '2' }, { auth: pool, catalog: pool, provider });
+      registerBookSearch(app, { ENABLE_AI_SEARCH: 'true', PUBLIC_ORIGIN: 'http://localhost:8088', AUTH_DATABASE_URL: 'test', SEARCH_DATABASE_URL: 'test', AI_GLOBAL_DAILY_LIMIT: '2', AI_READER_DAILY_LIMIT: '2' }, { auth, catalog: pool, provider });
       server = app.listen(0, '127.0.0.1');
       await new Promise(resolve => server.once('listening', resolve));
       const url = `http://127.0.0.1:${server.address().port}/api/reader`;
@@ -43,6 +53,8 @@ test('protected search: sessions, CSRF, shared quotas, concurrency, failure and 
       assert.equal((await request('/login',{email:'reader@example.test',password},{origin:'https://attacker.test'})).status,403);
       const login = await request('/login',{email:'reader@example.test',password});
       assert.equal(login.status,200);
+      assert.equal((await admin.query('SELECT * FROM ai_request_leases')).rowCount,0,
+        'Successful login releases capacity before responding');
       const cookie = login.headers.get('set-cookie').split(';')[0];
       assert.match(login.headers.get('set-cookie'),/HttpOnly/);
       assert.match(login.headers.get('set-cookie'),/SameSite=Strict/);
@@ -64,6 +76,8 @@ test('protected search: sessions, CSRF, shared quotas, concurrency, failure and 
         assert.equal(body.quota.used,i+1);
         assert.equal(body.quota.remaining,1-i);
         assert.match(body.searchId,/^[a-f0-9-]{36}$/);
+        assert.equal((await admin.query("SELECT * FROM ai_request_leases WHERE operation='search'")).rowCount,0,
+          'Successful search releases capacity before the client receives its response');
         if(!i) firstSearchId=body.searchId;
       }
       const depleted = await request('/search',{query:'Find books'}, {...headers,'x-forwarded-for':'203.0.113.2'});
@@ -92,6 +106,8 @@ test('protected search: sessions, CSRF, shared quotas, concurrency, failure and 
       assert.deepEqual(await recorded.json(),{saved:true,verdict:'helpful'});
       assert.equal((await request('/feedback',votes,headers)).status,200);
       assert.equal((await request('/feedback',{...votes,verdict:'not_fit'},headers)).status,200);
+      assert.equal((await admin.query('SELECT * FROM ai_request_leases')).rowCount,0,
+        'Feedback releases capacity before responding');
       const {rows:feedback}=await admin.query(`SELECT f.verdict,s.query,s.reader_id,s.result_snapshot,s.model,s.policy_version
         FROM recommendation_feedback f JOIN reader_searches s ON s.id=f.search_id`);
       assert.equal(feedback.length,1,'Repeat feedback updates one vote, not duplicate rows');
@@ -122,7 +138,11 @@ test('protected search: sessions, CSRF, shared quotas, concurrency, failure and 
       const held = await reserveUsage(pool,{operation:'lease-test',principal:'reader',buckets:[],concurrency:1});
       await assert.rejects(reserveUsage(pool,{operation:'lease-test',principal:'other',buckets:[],concurrency:1}),LimitError);
       await releaseUsage(pool,held);
-      for(let i=0;i<5;i++) assert.equal((await request('/login',{email:'unknown@example.test',password},{'x-forwarded-for':`203.0.113.${i}`})).status,401);
+      for(let i=0;i<5;i++) {
+        assert.equal((await request('/login',{email:'unknown@example.test',password},{'x-forwarded-for':`203.0.113.${i}`})).status,401);
+        assert.equal((await admin.query("SELECT * FROM ai_request_leases WHERE operation='login'")).rowCount,0,
+          'Rejected login releases capacity before responding');
+      }
       assert.equal((await request('/login',{email:'unknown@example.test',password},{'x-forwarded-for':'198.51.100.2'})).status,429);
       assert.equal((await request('/logout',{},headers)).status,200);
       assert.equal((await request('/search',{query:'Find books'},headers)).status,401);

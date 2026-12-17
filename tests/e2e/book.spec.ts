@@ -3,7 +3,10 @@ import { test, expect } from '@playwright/test';
 test('book landing page is usable after SSR hydration', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle('Book discovery | Library');
-  await expect(page.getByRole('heading', { name: /Find the book you/i })).toBeVisible();
+  await expect(page.getByRole('heading', {
+    level: 1,
+    name: /Somewhere on these shelves,\s*your next chapter awaits\./i,
+  })).toBeVisible();
   await expect(page.getByText(process.env.DATABASE_URL ? 'The catalog is being prepared.' : 'Catalog temporarily unavailable.')).toBeVisible();
   await page.getByRole('link', { name: 'Home' }).click();
   await expect(page).toHaveURL('/');
