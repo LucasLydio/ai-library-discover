@@ -5,6 +5,7 @@ import { ReaderSessionStore } from './reader-session';
 <header><div class="shell header">
   <a class="brand" routerLink="/"><span class="brand-mark">◈</span> LIBRARY <span>BOOK DISCOVERY</span></a>
   <nav aria-label="Main navigation"><a routerLink="/">Home</a>
+    @if (reader.session().isAdmin) { <a routerLink="/admin/books">Import books</a> }
     @if (reader.session().authenticated) {
       <span class="header-reader" [title]="reader.session().email ?? ''"><span class="reader-avatar" aria-hidden="true">{{ reader.session().email?.slice(0,1)?.toUpperCase() }}</span><span>{{ reader.session().email }}</span></span>
       <button class="header-signout" type="button" (click)="reader.logout()" [disabled]="reader.pending()">

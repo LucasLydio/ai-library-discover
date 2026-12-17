@@ -14,6 +14,11 @@ import { registerBookSearch } from './server/book-search.mjs';
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
+app.disable('x-powered-by');
+app.use((_req,res,next)=>{
+  res.set({'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin-when-cross-origin','Permissions-Policy':'camera=(), microphone=(), geolocation=()'});
+  next();
+});
 registerBookSearch(app);
 const databaseOptions = process.env['DB_HOST']
   ? { host: process.env['DB_HOST'], user: process.env['DB_USER'], password: process.env['DB_PASS'], database: process.env['DB_NAME'] }
@@ -22,6 +27,11 @@ const pool = databaseOptions ? new pg.Pool({ ...databaseOptions, max: 5, connect
 const allowedHosts = ['localhost', '127.0.0.1', ...(process.env['NG_ALLOWED_HOSTS'] ?? '').split(',').map(host => host.trim()).filter(Boolean)];
 const angularApp = new AngularNodeAppEngine({ allowedHosts });
 app.get('/health', (_req, res) => res.status(200).json({ status: 'ok' }));
+app.get('/ready', async (_req,res) => {
+  if(!pool){res.status(503).json({status:'unavailable'});return;}
+  try{await pool.query('SELECT id FROM books LIMIT 1');res.json({status:'ready'});}
+  catch{res.status(503).json({status:'unavailable'});}
+});
 const bookColumns = `slug, title, author, description, isbn13, subjects, language, publication_year AS "publicationYear", cover_url AS "coverUrl", source_name AS "sourceName", source_url AS "sourceUrl"`;
 app.get('/api/books', async (_req, res) => {
   if (!pool) { res.status(503).json({ error: 'Catalog unavailable' }); return; }

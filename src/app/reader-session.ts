@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { finalize } from 'rxjs';
 
 export interface Quota { used: number; limit: number; remaining: number; resetsAt: string; sharedAvailable: boolean }
-export interface ReaderSession { enabled?: boolean; authenticated: boolean; email?: string; csrfToken?: string; quota?: Quota }
+export interface ReaderSession { enabled?: boolean; authenticated: boolean; isAdmin?: boolean; email?: string; csrfToken?: string; quota?: Quota }
 
 @Injectable({ providedIn: 'root' })
 export class ReaderSessionStore {
