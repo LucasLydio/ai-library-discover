@@ -164,8 +164,11 @@ the `main` ref only. PRs and other branches cannot authenticate to either infras
 identity, even if they modify the workflow's job condition.
 Branch review is the trust checkpoint: executable code merged to main can read
 sensitive state and provider metadata. A separate WIF pool binds immutable repository IDs,
-workflow path, ref and exact environment subject; it cannot impersonate the app
-deployer through the app's existing pool.
+workflow path, ref and environment. Its Google principal is derived from the
+repository ID and environment claims, not a hardcoded GitHub `sub` string. This
+supports GitHub's immutable-subject format without weakening the trust conditions.
+Separate environment principals prevent the planner from impersonating the apply
+identity; the separate pool prevents impersonation through the app's existing pool.
 
 | Identity | Access |
 | --- | --- |

@@ -78,15 +78,18 @@ resource "google_iam_workload_identity_pool_provider" "infrastructure" {
   workload_identity_pool_id          = google_iam_workload_identity_pool.infrastructure.workload_identity_pool_id
   workload_identity_pool_provider_id = "github-infrastructure"
   display_name                       = "Protected infrastructure CI"
-  attribute_mapping                  = { "google.subject" = "assertion.sub" }
-  attribute_condition                = format("assertion.repository_owner_id == '%s' && assertion.repository_id == '%s' && assertion.ref == 'refs/heads/main' && assertion.event_name in ['push', 'workflow_dispatch'] && assertion.workflow_ref == '%s/.github/workflows/infrastructure.yml@refs/heads/main' && (assertion.sub == 'repo:%s:environment:portfolio-infra-plan' || assertion.sub == 'repo:%s:environment:portfolio-infra-apply')", var.github_owner_id, var.github_repository_id, var.github_repository, var.github_repository, var.github_repository)
+  # GitHub may issue legacy or immutable-ID sub formats. Derive an unambiguous
+  # principal from separately validated repository/environment claims instead.
+  attribute_mapping   = { "google.subject" = "'repo:' + assertion.repository_id + ':environment:' + assertion.environment" }
+  attribute_condition = format("assertion.repository_owner_id == '%s' && assertion.repository_id == '%s' && assertion.ref == 'refs/heads/main' && assertion.event_name in ['push', 'workflow_dispatch'] && assertion.workflow_ref == '%s/.github/workflows/infrastructure.yml@refs/heads/main' && assertion.environment in ['portfolio-infra-plan', 'portfolio-infra-apply']", var.github_owner_id, var.github_repository_id, var.github_repository)
   oidc { issuer_uri = "https://token.actions.githubusercontent.com" }
 }
 resource "google_service_account_iam_member" "infra_federation" {
   for_each           = { plan = { account = google_service_account.infra_plan.name, environment = "portfolio-infra-plan" }, apply = { account = google_service_account.infra_apply.name, environment = "portfolio-infra-apply" } }
   service_account_id = each.value.account
   role               = "roles/iam.workloadIdentityUser"
-  member             = format("principal://iam.googleapis.com/%s/subject/repo:%s:environment:%s", google_iam_workload_identity_pool.infrastructure.name, var.github_repository, each.value.environment)
+  member             = format("principal://iam.googleapis.com/%s/subject/repo:%s:environment:%s", google_iam_workload_identity_pool.infrastructure.name, var.github_repository_id, each.value.environment)
+  lifecycle { create_before_destroy = true }
 }
 resource "google_storage_bucket_iam_member" "infra_plan_state" {
   bucket = var.state_bucket_name
