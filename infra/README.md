@@ -156,6 +156,13 @@ node --test tests/unit/terraform-plan.test.mjs
 
 ## Protected infrastructure CI
 
+CI orchestration lives directly in the [workflow YAML](../.github/workflows/infrastructure.yml):
+backend initialization, private plan generation, JSON safety checks and approved
+saved-plan execution. A YAML anchor reuses the exact plan/review commands for the
+apply job's re-plan. The inline Node check uses the project's existing Node runtime;
+there are no separate CI wrapper scripts. The strict operator-only bootstrap/adoption
+guard remains in [review-plan.mjs](./scripts/review-plan.mjs), not the release path.
+
 The [infrastructure workflow](../.github/workflows/infrastructure.yml) validates
 both roots without cloud credentials on infrastructure PRs, including same-repository
 PRs and forks. After reviewed code is merged to protected `main`, cloud planning runs

@@ -10,6 +10,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  TF_IN_AUTOMATION: 'true'
 concurrency:
   group: portfolio-terraform
   cancel-in-progress: false
@@ -54,11 +56,68 @@ jobs:
           service_account: ${{ vars.GCP_INFRA_PLAN_ACCOUNT }}
       - uses: google-github-actions/setup-gcloud@v3
       - id: plan
-        run: bash infra/scripts/run-ci.sh plan
+        name: Create and inspect saved plan
+        # Reuse this exact block for the approved re-plan; no separate CI wrappers.
+        run: &terraform_plan |
+          set -euo pipefail
+          : "${TF_STATE_BUCKET:?Missing private state bucket setting}"
+          [[ "$GITHUB_REF" == refs/heads/main && ( "$GITHUB_EVENT_NAME" == push || "$GITHUB_EVENT_NAME" == workflow_dispatch ) ]] || { echo 'Cloud plans require a main push or main manual run'; exit 1; }
+          gcloud storage cp "gs://$TF_STATE_BUCKET/config/portfolio.tfvars.json" infra/portfolio/terraform.tfvars.json >/dev/null 2>&1
+          terraform -chdir=infra/portfolio init -input=false -lockfile=readonly \
+            -backend-config="bucket=$TF_STATE_BUCKET" -backend-config='prefix=terraform/portfolio' >infra/portfolio/ci-init.log 2>&1
+          terraform -chdir=infra/portfolio plan -input=false -parallelism=3 \
+            -lock="${TF_PLAN_LOCK:-false}" -out=ci.tfplan >infra/portfolio/ci-plan.log 2>&1 || { echo 'Terraform plan failed; inspect private diagnostics'; exit 1; }
+          terraform -chdir=infra/portfolio show -json ci.tfplan >infra/portfolio/ci.tfplan.json 2>infra/portfolio/ci-show.log || { echo 'Saved-plan inspection failed; inspect private diagnostics'; exit 1; }
+          node --input-type=module <<'PLAN_REVIEW'
+          import {readFileSync, appendFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          try {
+            const plan = JSON.parse(readFileSync('infra/portfolio/ci.tfplan.json', 'utf8'));
+            if (!plan?.planned_values || plan.errored || plan.complete === false || plan.deferred_changes?.length)
+              throw Error('Invalid or incomplete Terraform plan');
+            const summary = {imports: 0, creates: 0, updates: 0, deletes: 0, outputs: 0};
+            for (const resource of plan.resource_changes ?? []) {
+              const actions = resource.change?.actions;
+              if (!Array.isArray(actions) || !actions.length) throw Error('Missing resource actions');
+              if (actions.includes('delete') || actions.includes('forget'))
+                throw Error(`Destructive infrastructure plan rejected: ${resource.address}`);
+              if (actions.some(action => !['no-op', 'read', 'create', 'update'].includes(action)))
+                throw Error('Unknown Terraform action');
+              if (resource.change.importing) summary.imports++;
+              if (actions.includes('create')) summary.creates++;
+              if (actions.includes('update')) summary.updates++;
+            }
+            summary.outputs = Object.values(plan.output_changes ?? {}).filter(
+              output => output.actions?.some(action => action !== 'no-op'),
+            ).length;
+            const stable = value => Array.isArray(value) ? value.map(stable)
+              : value && typeof value === 'object'
+                ? Object.fromEntries(Object.keys(value).sort().map(key => [key, stable(value[key])]))
+                : value;
+            const resources = (plan.resource_changes ?? [])
+              .filter(resource => resource.change?.importing || resource.change?.actions?.some(action => !['no-op', 'read'].includes(action)))
+              .map(resource => ({address: resource.address, change: resource.change}))
+              .sort((left, right) => left.address.localeCompare(right.address));
+            const fingerprint = createHash('sha256')
+              .update(JSON.stringify(stable({resources, outputs: plan.output_changes ?? {}}))).digest('hex');
+            if (process.env.EXPECTED_PLAN_FINGERPRINT && fingerprint !== process.env.EXPECTED_PLAN_FINGERPRINT)
+              throw Error('Plan changed since approval; generate and review a fresh plan');
+            const changes = summary.imports + summary.creates + summary.updates + summary.outputs > 0;
+            if (process.env.GITHUB_OUTPUT)
+              appendFileSync(process.env.GITHUB_OUTPUT, `changes=${changes}\nfingerprint=${fingerprint}\n`);
+            if (process.env.GITHUB_STEP_SUMMARY)
+              appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+                `Terraform plan: ${summary.imports} imports, ${summary.creates} additions, ${summary.updates} updates, 0 deletions, ${summary.outputs} output changes. Full plan values are not published.\n`);
+            console.log(JSON.stringify({...summary, changes, fingerprint}));
+          } catch (error) {
+            console.error(error instanceof SyntaxError ? 'Saved-plan JSON is invalid' : error.message);
+            process.exitCode = 1;
+          }
+          PLAN_REVIEW
       - name: Keep plan and diagnostics private for operator review
         if: always() && steps.auth.outcome == 'success'
         run: |
-          for file in infra/portfolio/ci.tfplan.json infra/portfolio/ci-plan.log infra/portfolio/ci-init.log; do
+          for file in infra/portfolio/ci.tfplan.json infra/portfolio/ci-plan.log infra/portfolio/ci-init.log infra/portfolio/ci-show.log; do
             if [[ -f "$file" ]]; then
               gcloud storage cp --if-generation-match=0 "$file" "gs://$TF_STATE_BUCKET/plans/$GITHUB_RUN_ID/$GITHUB_SHA-$GITHUB_RUN_ATTEMPT/$(basename "$file")" >/dev/null 2>&1
             fi
@@ -91,13 +150,21 @@ jobs:
           service_account: ${{ vars.GCP_INFRA_APPLY_ACCOUNT }}
       - uses: google-github-actions/setup-gcloud@v3
       - name: Re-plan reviewed main revision
-        run: bash infra/scripts/run-ci.sh plan
+        run: *terraform_plan
       - name: Apply saved main plan
-        run: bash infra/scripts/run-ci.sh apply
+        run: |
+          set -euo pipefail
+          : "${EXPECTED_SHA:?Missing reviewed commit SHA}"
+          [[ "$GITHUB_REF" == refs/heads/main && "$GITHUB_SHA" == "$EXPECTED_SHA" ]] || { echo 'Apply requires the reviewed main commit'; exit 1; }
+          latest=$(git ls-remote origin refs/heads/main | cut -f1)
+          [[ "$latest" == "$EXPECTED_SHA" ]] || { echo 'Reviewed plan is stale; generate a new main plan'; exit 1; }
+          # Execute only the local saved plan from the fingerprint-checked re-plan.
+          terraform -chdir=infra/portfolio apply -input=false -lock-timeout=120s ci.tfplan >infra/portfolio/ci-apply.log 2>&1 || { echo 'Saved-plan apply failed; review state before proceeding. No automatic retry.'; exit 1; }
+          echo 'Reviewed infrastructure plan applied.'
       - name: Keep apply diagnostics private
         if: always() && steps.auth.outcome == 'success'
         run: |
-          for file in infra/portfolio/ci-plan.log infra/portfolio/ci-init.log infra/portfolio/ci-apply.log; do
+          for file in infra/portfolio/ci-plan.log infra/portfolio/ci-init.log infra/portfolio/ci-show.log infra/portfolio/ci-apply.log; do
             if [[ -f "$file" ]]; then
               gcloud storage cp --if-generation-match=0 "$file" "gs://$TF_STATE_BUCKET/plans/$GITHUB_RUN_ID/$GITHUB_SHA-$GITHUB_RUN_ATTEMPT/apply-$(basename "$file")" >/dev/null 2>&1
             fi
