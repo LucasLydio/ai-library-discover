@@ -1,4 +1,4 @@
-# Sprint 1 ownership inventory
+# Infrastructure ownership inventory
 
 The existing environment baseline is represented by **58 resources** in the
 portfolio state. The separate bootstrap state manages one newly created state
@@ -28,10 +28,27 @@ service-level maximum of five and a revision-level maximum of two; adoption does
 not silently reconcile that distinction. Operational policy changes belong in a
 separate reviewed plan.
 
-The currently unused legacy source-deployer role and source-build metadata remain
-documented rather than removed. Review their need in Sprint 2 when splitting the
-application and infrastructure deployers. Non-app project IAM bindings, default
+Sprint 2 removes the app deployer's project-wide Run Developer and Source Developer
+roles and its legacy builder actAs binding. Source-build provenance remains a
+targeted lifecycle exclusion, not active source-build authorization. Non-app project IAM bindings, default
 project bucket grants and Google-managed service agents remain outside the stack.
+
+## Sprint 2 additions
+
+- Two infrastructure service accounts, two custom roles and their project grants.
+- A separate WIF pool/provider, environment-specific federation, operator
+  impersonation and apply-only runtime actAs grants.
+- Four conditional backend-bucket memberships for portfolio state/inputs and
+  private reports. The bootstrap state is not readable by the planner.
+- Three resource-scoped application release grants replacing two project grants.
+- GitHub environment settings are recorded in [github-environments.json](./github-environments.json)
+  and configured through repository administration, not the Google provider.
+
+The grant-before-revoke handoff imports the legacy builder membership before
+removing it. Its generated private configuration is not a committed dependency.
+No service, database, book data, scheduler cadence or runtime limit is changed by
+that IAM handoff. The 58-resource table above remains the historical adoption
+baseline, not the current post-Sprint-2 resource count.
 
 ## Not Terraform-managed
 

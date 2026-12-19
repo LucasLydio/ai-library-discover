@@ -17,6 +17,10 @@ variable "service_name" { type = string }
 variable "database_instance_name" { type = string }
 variable "database_zone" { type = string }
 variable "migration_bucket_name" { type = string }
+variable "state_bucket_name" {
+  description = "Existing private backend bucket; its lifecycle remains in the bootstrap stack."
+  type        = string
+}
 variable "bootstrap_operator_member" { type = string }
 variable "github_owner_id" { type = string }
 variable "github_repository_id" { type = string }

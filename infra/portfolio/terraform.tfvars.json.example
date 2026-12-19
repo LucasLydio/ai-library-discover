@@ -27,8 +27,6 @@
     "google_project_iam_member.indexer_cloudsql_client": "YOUR_GCP_PROJECT_ID roles/cloudsql.client serviceAccount:book-discovery-indexer@YOUR_GCP_PROJECT_ID.iam.gserviceaccount.com",
     "google_project_iam_member.migrator_cloudsql_client": "YOUR_GCP_PROJECT_ID roles/cloudsql.client serviceAccount:book-discovery-migrator@YOUR_GCP_PROJECT_ID.iam.gserviceaccount.com",
     "google_project_iam_member.runtime_cloudsql_client": "YOUR_GCP_PROJECT_ID roles/cloudsql.client serviceAccount:book-discovery-runtime@YOUR_GCP_PROJECT_ID.iam.gserviceaccount.com",
-    "google_project_iam_member.deployer_run_developer": "YOUR_GCP_PROJECT_ID roles/run.developer serviceAccount:book-discovery-deployer@YOUR_GCP_PROJECT_ID.iam.gserviceaccount.com",
-    "google_project_iam_member.deployer_run_sourceDeveloper": "YOUR_GCP_PROJECT_ID roles/run.sourceDeveloper serviceAccount:book-discovery-deployer@YOUR_GCP_PROJECT_ID.iam.gserviceaccount.com",
     "google_project_iam_member.deployer_serviceusage_serviceUsageConsumer": "YOUR_GCP_PROJECT_ID roles/serviceusage.serviceUsageConsumer serviceAccount:book-discovery-deployer@YOUR_GCP_PROJECT_ID.iam.gserviceaccount.com",
     "google_service_account_iam_member.migrator_iam_serviceAccountUser_0": "projects/YOUR_GCP_PROJECT_ID/serviceAccounts/book-discovery-migrator@YOUR_GCP_PROJECT_ID.iam.gserviceaccount.com roles/iam.serviceAccountUser serviceAccount:book-discovery-deployer@YOUR_GCP_PROJECT_ID.iam.gserviceaccount.com",
     "google_service_account_iam_member.indexer_iam_serviceAccountUser_0": "projects/YOUR_GCP_PROJECT_ID/serviceAccounts/book-discovery-indexer@YOUR_GCP_PROJECT_ID.iam.gserviceaccount.com roles/iam.serviceAccountUser serviceAccount:book-discovery-deployer@YOUR_GCP_PROJECT_ID.iam.gserviceaccount.com",
@@ -65,5 +63,6 @@
   "github_repository_id": "YOUR_GITHUB_REPOSITORY_ID",
   "github_repository": "YOUR_OWNER/YOUR_REPOSITORY",
   "bootstrap_operator_member": "user:operator@example.com",
-  "database_zone": "southamerica-east1-c"
+  "database_zone": "southamerica-east1-c",
+  "state_bucket_name": "YOUR_PRIVATE_TERRAFORM_STATE_BUCKET"
 }

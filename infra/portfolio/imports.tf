@@ -123,15 +123,6 @@ import {
   id = var.adoption_ids["google_project_iam_member.runtime_cloudsql_client"]
 }
 
-import {
-  to = google_project_iam_member.deployer_run_developer
-  id = var.adoption_ids["google_project_iam_member.deployer_run_developer"]
-}
-
-import {
-  to = google_project_iam_member.deployer_run_sourceDeveloper
-  id = var.adoption_ids["google_project_iam_member.deployer_run_sourceDeveloper"]
-}
 
 import {
   to = google_project_iam_member.deployer_serviceusage_serviceUsageConsumer

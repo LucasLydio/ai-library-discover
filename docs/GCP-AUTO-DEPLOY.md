@@ -10,6 +10,11 @@ a candidate web revision with no traffic. A smoke check verifies SSR, DB access,
 catalog response, enabled reader authentication, anonymous admin/search rejection and
 disabled legacy endpoints. Only then does the script move traffic to the candidate.
 
+Sprint 2 makes this an **image-only application release**: existing jobs/services
+are updated, not created or reconfigured. Terraform owns environment variables,
+secret references, service accounts, network, limits and scheduler configuration.
+Infrastructure has a [separate protected workflow](../infra/README.md#protected-infrastructure-ci).
+
 CI also audits production dependencies for high/critical advisories. Development-tool
 advisories are reviewed separately; this gate does not certify the entire toolchain
 as vulnerability-free and does not automatically upgrade Angular across major versions.
@@ -40,7 +45,7 @@ IAM Credentials, STS and Cloud Scheduler APIs. Do not publish secret files.
    SQL Client; grant Secret Manager access to each identity only for its own secrets.
    The web identity must not read the indexing or migration database secret.
 5. Give the deployer Artifact Registry Writer on the chosen repository, Cloud Run
-   deployment/job execution permissions, and Service Account User on only those
+   Developer on only the existing service and two jobs, and Service Account User on only those
    three runtime identities. Limit WIF issuance by repository, ref and workflow.
 6. Apply [release migrations](../db/migrate-release.mjs) once using a controlled
    migration identity. It needs schema/extension permissions and permission to create
@@ -80,16 +85,15 @@ Set these repository/environment **variables**, not arbitrary shell command stri
 | `GCP_REGION` | For example `southamerica-east1` |
 | `GCP_ARTIFACT_REPOSITORY` | Existing Docker Artifact Registry repository name |
 | `GCP_SERVICE` | Existing Cloud Run web service name |
-| `GCP_SQL_INSTANCE` | `PROJECT:REGION:INSTANCE` |
 | `PUBLIC_ORIGIN` | Canonical HTTPS web origin, without trailing slash |
 | `GCP_WORKLOAD_IDENTITY_PROVIDER` | Full WIF provider resource name |
 | `GCP_DEPLOY_ACCOUNT` | Keyless deployer service-account email |
-| `GCP_WEB_ACCOUNT` | Web runtime service-account email |
-| `GCP_WORKER_ACCOUNT` | Indexing runtime service-account email |
-| `GCP_MIGRATION_ACCOUNT` | Migration runtime service-account email |
 
-All URLs advertised by Cloud Run (both hashed and project-number formats) and their
-candidate hosts are added to Angular's exact host allowlist. Alternate page URLs
+Terraform configures both advertised Cloud Run URL formats and candidate hosts in
+Angular's exact host allowlist. Application delivery generates a verification-only
+host inventory; it does not upload new runtime environment settings. If advertised
+URLs change, review/update Terraform inputs and configuration before releasing.
+Alternate page URLs
 redirect to the canonical `PUBLIC_ORIGIN`, preserving path/query, so sign-in always
 uses the correct cookie and CSRF origin. Reader/admin POST requests still require
 that exact origin. Candidate URLs are not redirected: release checks must exercise
@@ -99,7 +103,7 @@ are checked after promotion.
 
 ## Automatic queue processing on GCP
 
-The release creates/updates Cloud Run Job `SERVICE-indexer`. It processes one durable
+Terraform provisions Cloud Run Job `SERVICE-indexer`; releases update its image. It processes one durable
 import per execution, with one task, no automatic retry and a 30-minute timeout.
 Configure Cloud Scheduler to invoke it once a minute using an OAuth service account:
 
@@ -122,7 +126,8 @@ The application does not launch unawaited background tasks in the web container.
 - Configure Cloud Monitoring alerts for web 5xx errors and failed jobs; inspect logs
   without printing environment variables. Budget alerts are notifications, not hard caps.
 - Worker quota and reader quotas are independent. Manual CLI jobs and infrastructure
-  costs are outside them. Cloud Run web instances are capped at two.
+  costs are outside them. The adopted web configuration has a revision maximum of
+  two and a service maximum of five; Terraform preserves these existing settings.
 - Use `gcloud run services update-traffic SERVICE --to-revisions PREVIOUS_REVISION=100`
   with the correct project/region to roll back web traffic. Previously running worker
   executions and additive database changes are not rolled back automatically.

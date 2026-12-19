@@ -84,3 +84,4 @@ gha-creds-*.json
 **/backend.local.hcl
 **/backend.local_override.tf
 **/adoption.generated.tf
+**/handoff.generated.tf

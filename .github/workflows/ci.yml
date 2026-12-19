@@ -68,10 +68,6 @@ jobs:
       GCP_REGION: ${{ vars.GCP_REGION }}
       GCP_ARTIFACT_REPOSITORY: ${{ vars.GCP_ARTIFACT_REPOSITORY }}
       GCP_SERVICE: ${{ vars.GCP_SERVICE }}
-      GCP_WEB_ACCOUNT: ${{ vars.GCP_WEB_ACCOUNT }}
-      GCP_WORKER_ACCOUNT: ${{ vars.GCP_WORKER_ACCOUNT }}
-      GCP_MIGRATION_ACCOUNT: ${{ vars.GCP_MIGRATION_ACCOUNT }}
-      GCP_SQL_INSTANCE: ${{ vars.GCP_SQL_INSTANCE }}
       PUBLIC_ORIGIN: ${{ vars.PUBLIC_ORIGIN }}
     steps:
       - uses: actions/checkout@v4

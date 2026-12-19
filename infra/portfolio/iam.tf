@@ -126,12 +126,6 @@ resource "google_artifact_registry_repository_iam_member" "registry_deployer" {
   role       = "roles/artifactregistry.writer"
 }
 
-resource "google_project_iam_member" "deployer_run_developer" {
-  member  = format("serviceAccount:%s", google_service_account.deployer.email)
-  project = var.project_id
-  role    = "roles/run.developer"
-}
-
 resource "google_project_iam_member" "migrator_cloudsql_client" {
   member  = format("serviceAccount:%s", google_service_account.migrator.email)
   project = var.project_id
@@ -144,8 +138,19 @@ resource "google_project_iam_member" "runtime_cloudsql_client" {
   role    = "roles/cloudsql.client"
 }
 
-resource "google_project_iam_member" "deployer_run_sourceDeveloper" {
-  member  = format("serviceAccount:%s", google_service_account.deployer.email)
-  project = var.project_id
-  role    = "roles/run.sourceDeveloper"
+resource "google_cloud_run_v2_service_iam_member" "app_release" {
+  project  = var.project_id
+  location = var.region
+  name     = google_cloud_run_v2_service.web.id
+  role     = "roles/run.developer"
+  member   = format("serviceAccount:%s", google_service_account.deployer.email)
+}
+
+resource "google_cloud_run_v2_job_iam_member" "app_release" {
+  for_each = { worker = google_cloud_run_v2_job.worker.id, migrator = google_cloud_run_v2_job.migrator.id }
+  project  = var.project_id
+  location = var.region
+  name     = each.value
+  role     = "roles/run.developer"
+  member   = format("serviceAccount:%s", google_service_account.deployer.email)
 }
