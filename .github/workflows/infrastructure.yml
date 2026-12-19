@@ -32,7 +32,7 @@ jobs:
   plan:
     name: Terraform plan
     needs: validate
-    if: vars.INFRA_CI_ENABLED == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: vars.INFRA_CI_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     environment: portfolio-infra-plan
     permissions: { contents: read, id-token: write }

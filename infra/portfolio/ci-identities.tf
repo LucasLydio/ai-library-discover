@@ -79,7 +79,7 @@ resource "google_iam_workload_identity_pool_provider" "infrastructure" {
   workload_identity_pool_provider_id = "github-infrastructure"
   display_name                       = "Protected infrastructure CI"
   attribute_mapping                  = { "google.subject" = "assertion.sub" }
-  attribute_condition                = format("assertion.repository_owner_id == '%s' && assertion.repository_id == '%s' && assertion.workflow_ref == '%s/.github/workflows/infrastructure.yml@' + assertion.ref && ((assertion.sub == 'repo:%s:environment:portfolio-infra-plan' && (assertion.ref == 'refs/heads/main' || assertion.ref.startsWith('refs/pull/'))) || (assertion.sub == 'repo:%s:environment:portfolio-infra-apply' && assertion.ref == 'refs/heads/main'))", var.github_owner_id, var.github_repository_id, var.github_repository, var.github_repository, var.github_repository)
+  attribute_condition                = format("assertion.repository_owner_id == '%s' && assertion.repository_id == '%s' && assertion.ref == 'refs/heads/main' && assertion.event_name in ['push', 'workflow_dispatch'] && assertion.workflow_ref == '%s/.github/workflows/infrastructure.yml@refs/heads/main' && (assertion.sub == 'repo:%s:environment:portfolio-infra-plan' || assertion.sub == 'repo:%s:environment:portfolio-infra-apply')", var.github_owner_id, var.github_repository_id, var.github_repository, var.github_repository, var.github_repository)
   oidc { issuer_uri = "https://token.actions.githubusercontent.com" }
 }
 resource "google_service_account_iam_member" "infra_federation" {

@@ -4,8 +4,9 @@ set -euo pipefail
 export TF_IN_AUTOMATION=true
 case "${1:-}" in
   plan)
+    [[ "${GITHUB_REF:-}" == refs/heads/main && ( "${GITHUB_EVENT_NAME:-}" == push || "${GITHUB_EVENT_NAME:-}" == workflow_dispatch ) ]] || { echo 'Cloud plans require a main push or main manual run'; exit 1; }
     # Inputs contain deployment metadata only; never secret values. WIF credentials
-    # and files remain on the ephemeral runner. PR plans have no state write rights.
+    # and files remain on the ephemeral runner. PRs never receive cloud credentials.
     gcloud storage cp "gs://$TF_STATE_BUCKET/config/portfolio.tfvars.json" infra/portfolio/terraform.tfvars.json >/dev/null 2>&1
     terraform -chdir=infra/portfolio init -input=false -lockfile=readonly \
       -backend-config="bucket=$TF_STATE_BUCKET" -backend-config='prefix=terraform/portfolio' >infra/portfolio/ci-init.log 2>&1

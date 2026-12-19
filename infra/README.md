@@ -157,11 +157,13 @@ node --test tests/unit/terraform-plan.test.mjs
 ## Protected infrastructure CI
 
 The [infrastructure workflow](../.github/workflows/infrastructure.yml) validates
-both roots without cloud credentials on infrastructure PRs. Cloud plans run only
-for same-repository PRs or main, after the operator approves the
-`portfolio-infra-plan` environment. Review **all executable PR code** before granting
-this approval: plan credentials can read sensitive state and provider metadata.
-Forks receive validation only. A separate WIF pool binds immutable repository IDs,
+both roots without cloud credentials on infrastructure PRs, including same-repository
+PRs and forks. After reviewed code is merged to protected `main`, cloud planning runs
+automatically without an environment approval. A manual workflow run can also plan
+the `main` ref only. PRs and other branches cannot authenticate to either infrastructure
+identity, even if they modify the workflow's job condition.
+Branch review is the trust checkpoint: executable code merged to main can read
+sensitive state and provider metadata. A separate WIF pool binds immutable repository IDs,
 workflow path, ref and exact environment subject; it cannot impersonate the app
 deployer through the app's existing pool.
 
@@ -184,8 +186,9 @@ The operator retains short-lived impersonation for recovery; no static CI keys.
 After reviewing and applying the identity/grant changes with the existing operator:
 
 1. Configure the two environments from [github-environments.json](./github-environments.json)
-   using GitHub's environment and deployment-branch policy settings. Require the
-   repository owner as reviewer. The single-maintainer portfolio allows self-review
+   using GitHub's environment and deployment-branch policy settings. Both environments
+   allow only `main`. The plan environment has **no required reviewer**; the apply
+   environment requires the repository owner. The single-maintainer portfolio allows self-review
    so the owner can approve their own run; this is a manual checkpoint, not independent
    two-person approval. Application environment `portfolio` stays automatic/main-only.
    Verify these settings before enabling cloud plans, and after changing repository settings.
@@ -208,8 +211,10 @@ only action counts and a fingerprint. Retrieve `ci.tfplan.json` locally with an
 authorized operator and inspect its resource/value changes before approval.
 Do not publish JSON, binary plans, logs, state, or private inputs in GitHub artifacts.
 
-PRs never apply. Main creates its own plan. When it has changes, the protected
-`portfolio-infra-apply` environment requires a second approval. The apply job
+PRs never plan against GCP or apply. Main creates its own plan automatically. The
+trade-off is that the actual infrastructure diff is first available after merge,
+but before any apply. When the plan has changes, the protected
+`portfolio-infra-apply` environment requires approval. The apply job
 replans main with state locking, compares the complete resource-change fingerprint,
 checks main has not advanced, and applies that exact **local** saved plan. Changed
 values or destructive/replacement actions fail closed. No-change plans skip apply.
