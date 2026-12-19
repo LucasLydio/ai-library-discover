@@ -4,6 +4,7 @@ dist
 .git
 coverage
 tmp
+infra
 benchmarks/results
 .env
 .env.*

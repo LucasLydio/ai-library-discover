@@ -72,3 +72,15 @@ gha-creds-*.json
 
 # Local deployment configuration; publish only the placeholder template
 /deploy/staging-env.local.yaml
+
+# Terraform private inputs, working directories, state and saved plans.
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfplan.json
+*.tfvars
+*.tfvars.json
+**/backend.local.hcl
+**/backend.local_override.tf
+**/adoption.generated.tf
