@@ -6,6 +6,7 @@ dist
 .angular
 coverage
 tmp
+infra
 test-results
 playwright-report
 .env
