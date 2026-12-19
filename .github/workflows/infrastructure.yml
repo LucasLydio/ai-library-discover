@@ -1,0 +1,104 @@
+name: Infrastructure
+on:
+  pull_request:
+    paths:
+      ['infra/**', '.github/workflows/infrastructure.yml', 'tests/unit/terraform-plan.test.mjs']
+  push:
+    branches: [main]
+    paths:
+      ['infra/**', '.github/workflows/infrastructure.yml', 'tests/unit/terraform-plan.test.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-terraform
+  cancel-in-progress: false
+jobs:
+  validate:
+    name: Terraform validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22.22.3' }
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_version: '1.17.3', terraform_wrapper: false }
+      - run: terraform fmt -check -recursive infra
+      - run: terraform -chdir=infra/bootstrap init -backend=false -input=false -lockfile=readonly
+      - run: terraform -chdir=infra/bootstrap validate
+      - run: terraform -chdir=infra/portfolio init -backend=false -input=false -lockfile=readonly
+      - run: terraform -chdir=infra/portfolio validate
+      - run: node --test tests/unit/terraform-plan.test.mjs
+  plan:
+    name: Terraform plan
+    needs: validate
+    if: vars.INFRA_CI_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    environment: portfolio-infra-plan
+    permissions: { contents: read, id-token: write }
+    outputs:
+      changes: ${{ steps.plan.outputs.changes }}
+      fingerprint: ${{ steps.plan.outputs.fingerprint }}
+    env:
+      TF_STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22.22.3' }
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_version: '1.17.3', terraform_wrapper: false }
+      - uses: google-github-actions/auth@v3
+        id: auth
+        with:
+          workload_identity_provider: ${{ vars.GCP_INFRA_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_INFRA_PLAN_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - id: plan
+        run: bash infra/scripts/run-ci.sh plan
+      - name: Keep plan and diagnostics private for operator review
+        if: always() && steps.auth.outcome == 'success'
+        run: |
+          for file in infra/portfolio/ci.tfplan.json infra/portfolio/ci-plan.log infra/portfolio/ci-init.log; do
+            if [[ -f "$file" ]]; then
+              gcloud storage cp --if-generation-match=0 "$file" "gs://$TF_STATE_BUCKET/plans/$GITHUB_RUN_ID/$GITHUB_SHA-$GITHUB_RUN_ATTEMPT/$(basename "$file")" >/dev/null 2>&1
+            fi
+          done
+  apply:
+    name: Terraform apply
+    needs: plan
+    if: github.ref == 'refs/heads/main' && needs.plan.outputs.changes == 'true'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: portfolio-gcp-deploy
+      cancel-in-progress: false
+    environment: portfolio-infra-apply
+    permissions: { contents: read, id-token: write }
+    env:
+      TF_STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
+      EXPECTED_SHA: ${{ github.sha }}
+      EXPECTED_PLAN_FINGERPRINT: ${{ needs.plan.outputs.fingerprint }}
+      TF_PLAN_LOCK: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22.22.3' }
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_version: '1.17.3', terraform_wrapper: false }
+      - uses: google-github-actions/auth@v3
+        id: auth
+        with:
+          workload_identity_provider: ${{ vars.GCP_INFRA_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_INFRA_APPLY_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Re-plan reviewed main revision
+        run: bash infra/scripts/run-ci.sh plan
+      - name: Apply saved main plan
+        run: bash infra/scripts/run-ci.sh apply
+      - name: Keep apply diagnostics private
+        if: always() && steps.auth.outcome == 'success'
+        run: |
+          for file in infra/portfolio/ci-plan.log infra/portfolio/ci-init.log infra/portfolio/ci-apply.log; do
+            if [[ -f "$file" ]]; then
+              gcloud storage cp --if-generation-match=0 "$file" "gs://$TF_STATE_BUCKET/plans/$GITHUB_RUN_ID/$GITHUB_SHA-$GITHUB_RUN_ATTEMPT/apply-$(basename "$file")" >/dev/null 2>&1
+            fi
+          done

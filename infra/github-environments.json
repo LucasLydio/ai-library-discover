@@ -1,0 +1,8 @@
+{
+  "reviewer": "repository-owner",
+  "prevent_self_review": false,
+  "environments": {
+    "portfolio-infra-plan": { "branches": ["main"], "required_review": false },
+    "portfolio-infra-apply": { "branches": ["main"], "required_review": true }
+  }
+}

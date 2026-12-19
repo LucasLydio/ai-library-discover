@@ -2,7 +2,7 @@
   "name": "angular-rendering-lab",
   "version": "0.0.0",
   "scripts": {
-    "test:deployment": "node --test tests/unit/cloud-run-hosts.test.mjs",
+    "test:deployment": "node --test tests/unit/cloud-run-hosts.test.mjs tests/unit/release-contract.test.mjs",
     "admin:setup:local": "node db/setup-local-admin.mjs",
     "catalog:worker:local": "node --env-file-if-exists=.env.worker db/catalog-worker.mjs --watch",
     "db:migrate:release": "node db/migrate-release.mjs",

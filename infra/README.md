@@ -1,8 +1,8 @@
-# Existing-environment Terraform adoption (Sprint 1)
+# Portfolio infrastructure (Sprints 1-2)
 
 This directory adopts the running portfolio environment. It does **not** create a
 new GCP project, copy application data, reset database passwords, rotate secrets,
-run database migrations or replace the release pipeline.
+run database migrations. Sprint 2 separates infrastructure delivery from application delivery.
 
 ## Layout and state
 
@@ -20,15 +20,16 @@ Bootstrap and portfolio use different prefixes in the same private GCS bucket:
 `terraform/bootstrap` and `terraform/portfolio`. The GCS backend provides state
 locking; object versioning preserves earlier state generations. State is sensitive
 even when it contains only resource metadata. Never publish state, saved plans or
-private input/backend files. Existing project-level IAM inheritance still applies;
-Sprint 2 must review legacy build/source-deployer permissions when separating the
-infrastructure and application identities. Public access prevention is not an IAM
+private input/backend files. Existing project-level IAM inheritance still applies.
+Sprint 2 removes the app deployer's
+project-wide Run Developer/Source Developer and legacy builder impersonation grants.
+Public access prevention is not an IAM
 inheritance boundary.
 
 Terraform CLI is recorded in [.terraform-version](./.terraform-version). Commit the
 provider lock files; use `init -upgrade` only in a reviewed provider-upgrade change.
 No provider credentials belong in HCL or backend configuration. Use short-lived
-operator credentials for adoption; keyless CI identities are separated in Sprint 2.
+operator credentials for adoption; CI uses the separate keyless identities below.
 
 ## Managed scope
 
@@ -47,11 +48,20 @@ SQL LOGIN passwords, application accounts, book data, embeddings and schema/role
 migrations stay outside Terraform. Do not add `google_secret_manager_secret_version`
 or plaintext database passwords to this stack.
 
-## Release ownership during adoption
+## Release ownership
 
-Terraform records the current runtime configuration without changing it. The
-existing application workflow still writes that configuration; stopping that
-overlap and reducing its permissions is explicitly Sprint 2 work.
+Terraform owns resource existence, runtime configuration, secret references,
+identities, IAM, network settings, schedules and limits. The application release
+updates only images, runs the existing migration job and promotes verified traffic.
+The [release contract test](../tests/unit/release-contract.test.mjs) executes the
+release script against strict command mocks to reject infrastructure-setting flags.
+
+The app deployer has Run Developer on exactly the web service and its two jobs,
+repository-scoped Artifact Registry Writer, quota-project consumer permission and
+actAs on the three runtime identities. Cloud Run IAM is not field-level: it still
+permits configuration changes on those three resources. The release contract and
+Terraform drift checks enforce the finer ownership boundary; this is not an IAM
+guarantee that a compromised application workflow can only change images.
 
 Application delivery owns container images, web revision IDs and traffic/tag
 promotion. Targeted lifecycle exclusions cover those fields, gcloud client metadata
@@ -144,6 +154,81 @@ terraform '-chdir=infra/portfolio' validate
 node --test tests/unit/terraform-plan.test.mjs
 ```
 
-Infrastructure CI plans/applies, dedicated least-privilege infrastructure credentials,
-and the complete release-ownership split are deferred to Sprint 2. Migration version
-tracking and operational restore exercises remain Sprints 3 and 4 respectively.
+## Protected infrastructure CI
+
+The [infrastructure workflow](../.github/workflows/infrastructure.yml) validates
+both roots without cloud credentials on infrastructure PRs, including same-repository
+PRs and forks. After reviewed code is merged to protected `main`, cloud planning runs
+automatically without an environment approval. A manual workflow run can also plan
+the `main` ref only. PRs and other branches cannot authenticate to either infrastructure
+identity, even if they modify the workflow's job condition.
+Branch review is the trust checkpoint: executable code merged to main can read
+sensitive state and provider metadata. A separate WIF pool binds immutable repository IDs,
+workflow path, ref and exact environment subject; it cannot impersonate the app
+deployer through the app's existing pool.
+
+| Identity | Access |
+| --- | --- |
+| Infrastructure plan | Infrastructure metadata, quota-project consumption, portfolio state/inputs read; append-only private plan reports |
+| Infrastructure apply | Managed infrastructure and IAM changes; portfolio state/locks and private reports read/write; inputs read |
+| Application deploy | Existing web/jobs, image repository and runtime actAs; no project IAM administration or state payload access |
+
+The planner has no infrastructure mutation or state-write permissions. It does
+have `storage.objects.create` under `plans/` solely for private report publication.
+Metadata listing is project-wide; object payload reads are prefix-restricted.
+The apply identity has powerful project IAM management and can indirectly grant
+additional permissions. It is **not** a secret-exfiltration-proof sandbox. Neither
+custom role directly grants secret-version access or service-account key creation.
+The operator retains short-lived impersonation for recovery; no static CI keys.
+
+### One-time CI setup
+
+After reviewing and applying the identity/grant changes with the existing operator:
+
+1. Configure the two environments from [github-environments.json](./github-environments.json)
+   using GitHub's environment and deployment-branch policy settings. Both environments
+   allow only `main`. The plan environment has **no required reviewer**; the apply
+   environment requires the repository owner. The single-maintainer portfolio allows self-review
+   so the owner can approve their own run; this is a manual checkpoint, not independent
+   two-person approval. Application environment `portfolio` stays automatic/main-only.
+   Verify these settings before enabling cloud plans, and after changing repository settings.
+2. Upload the ignored, metadata-only `portfolio/terraform.tfvars.json` to
+   `gs://STATE_BUCKET/config/portfolio.tfvars.json` using operator credentials. Do not
+   upload credentials or secret values. The bucket and inputs are private, not GitHub artifacts.
+3. Configure repository variables `TF_STATE_BUCKET`,
+   `GCP_INFRA_WORKLOAD_IDENTITY_PROVIDER`, `GCP_INFRA_PLAN_ACCOUNT` and
+   `GCP_INFRA_APPLY_ACCOUNT` from the state bucket and Terraform outputs. Enable
+   `INFRA_CI_ENABLED=true` only once environment protection and IAM are verified.
+
+The bootstrap stack remains operator-managed; CI only accesses the portfolio state.
+Provider upgrades and changes to these trust boundaries need explicit review.
+
+### Plan review and apply
+
+Plans use `-lock=false` with a read-only identity. Full JSON and diagnostics are
+stored privately at `gs://STATE_BUCKET/plans/RUN_ID/SHA-ATTEMPT/`; public logs show
+only action counts and a fingerprint. Retrieve `ci.tfplan.json` locally with an
+authorized operator and inspect its resource/value changes before approval.
+Do not publish JSON, binary plans, logs, state, or private inputs in GitHub artifacts.
+
+PRs never plan against GCP or apply. Main creates its own plan automatically. The
+trade-off is that the actual infrastructure diff is first available after merge,
+but before any apply. When the plan has changes, the protected
+`portfolio-infra-apply` environment requires approval. The apply job
+replans main with state locking, compares the complete resource-change fingerprint,
+checks main has not advanced, and applies that exact **local** saved plan. Changed
+values or destructive/replacement actions fail closed. No-change plans skip apply.
+The apply job never downloads or executes a PR-produced binary plan.
+
+Terraform workflow runs are serialized. Infrastructure applies and application
+releases also share the `portfolio-gcp-deploy` concurrency group, so CI does not
+update a Cloud Run template concurrently with an image release. Apply configuration
+prerequisites in a separate infrastructure change before releasing app code that
+depends on them; two independent workflows do not guarantee prerequisite ordering.
+A concurrent external operator change can
+still invalidate a saved plan; investigate and rerun rather than force-applying or
+automatically retrying. Controlled deletion/replacement requires an out-of-band
+reviewed operator plan, not disabling the gate in a random PR. Read private failed
+apply diagnostics and refresh state before retrying a partial operation.
+
+Migration version tracking and operational restore exercises remain Sprints 3 and 4.
