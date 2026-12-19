@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-for key in GCP_PROJECT_ID GCP_REGION GCP_ARTIFACT_REPOSITORY GCP_SERVICE GCP_WEB_ACCOUNT GCP_WORKER_ACCOUNT GCP_MIGRATION_ACCOUNT GCP_SQL_INSTANCE PUBLIC_ORIGIN GITHUB_SHA; do
+for key in GCP_PROJECT_ID GCP_REGION GCP_ARTIFACT_REPOSITORY GCP_SERVICE PUBLIC_ORIGIN GITHUB_SHA; do
   if [[ -z "${!key:-}" ]]; then echo "Missing deployment setting: $key" >&2; exit 1; fi
 done
 [[ "$PUBLIC_ORIGIN" == https://* ]] || { echo 'PUBLIC_ORIGIN must use HTTPS'; exit 1; }
@@ -12,6 +12,7 @@ revision="$GCP_SERVICE-g${GITHUB_SHA:0:12}"
 worker="$GCP_SERVICE-indexer"
 migrator="$GCP_SERVICE-migrate"
 common=(--project "$GCP_PROJECT_ID" --region "$GCP_REGION" --quiet)
+release_tmp="${RUNNER_TEMP:-/tmp}"
 
 # Reject a superseded queued release before it touches migrations or service configuration.
 latest_main=$(git ls-remote origin refs/heads/main | cut -f1)
@@ -24,32 +25,25 @@ docker push "$image"
 
 # These jobs have different identities and secret access. Migrations run before
 # the web revision; failure stops the release without moving web traffic.
-gcloud run jobs deploy "$migrator" "${common[@]}" --image "$image" \
-  --service-account "$GCP_MIGRATION_ACCOUNT" --set-cloudsql-instances "$GCP_SQL_INSTANCE" \
-  --command node --args db/migrate-release.mjs --tasks 1 --parallelism 1 --max-retries 0 --task-timeout 300s \
-  --set-secrets MIGRATION_DATABASE_URL=library-migration-database-url:latest
+# Existing resources only. Terraform owns identities, secrets, env, commands,
+# networking and limits. IAM scopes the deployer to these three resources;
+# Cloud Run IAM does not provide field-level restrictions on template updates.
+gcloud run jobs update "$migrator" "${common[@]}" --image "$image"
 gcloud run jobs execute "$migrator" "${common[@]}" --wait
 
-gcloud run jobs deploy "$worker" "${common[@]}" --image "$image" \
-  --service-account "$GCP_WORKER_ACCOUNT" --set-cloudsql-instances "$GCP_SQL_INSTANCE" \
-  --command node --args db/catalog-worker.mjs --tasks 1 --parallelism 1 --max-retries 0 --task-timeout 1800s \
-  --set-env-vars INDEX_DAILY_LIMIT=100,EMBEDDING_MODEL=text-embedding-3-small \
-  --set-secrets INDEX_DATABASE_URL=library-index-database-url:latest,OPENAI_API_KEY=library-openai-api-key:latest
+gcloud run jobs update "$worker" "${common[@]}" --image "$image"
 
 # Generate an environment file without evaluating variable contents as shell code.
-gcloud run services describe "$GCP_SERVICE" "${common[@]}" --format=json > /tmp/library-existing-service.json
-node deploy/web-runtime-env.mjs /tmp/library-existing-service.json /tmp/library-web-env.json
+gcloud run services describe "$GCP_SERVICE" "${common[@]}" --format=json > "$release_tmp/library-existing-service.json"
+node deploy/web-runtime-env.mjs "$release_tmp/library-existing-service.json" "$release_tmp/library-web-env.json"
 
-gcloud run deploy "$GCP_SERVICE" "${common[@]}" --image "$image" \
-  --service-account "$GCP_WEB_ACCOUNT" --set-cloudsql-instances "$GCP_SQL_INSTANCE" \
-  --max-instances 2 --port 8080 --timeout 60 --revision-suffix "g${GITHUB_SHA:0:12}" \
-  --env-vars-file /tmp/library-web-env.json --no-traffic --tag candidate \
-  --set-secrets DATABASE_URL=library-search-database-url:latest,SEARCH_DATABASE_URL=library-search-database-url:latest,AUTH_DATABASE_URL=library-auth-database-url:latest,CATALOG_ADMIN_DATABASE_URL=library-curator-database-url:latest,OPENAI_API_KEY=library-openai-api-key:latest
+gcloud run services update "$GCP_SERVICE" "${common[@]}" --image "$image" \
+  --revision-suffix "g${GITHUB_SHA:0:12}" --no-traffic --tag candidate
 
-gcloud run services describe "$GCP_SERVICE" "${common[@]}" --format=json > /tmp/library-service.json
-candidate=$(node --input-type=module -e 'import{readFileSync}from"node:fs";const s=JSON.parse(readFileSync("/tmp/library-service.json"));const t=s.status.traffic.find(t=>t.tag==="candidate");if(!t?.url)process.exit(1);process.stdout.write(t.url);')
+gcloud run services describe "$GCP_SERVICE" "${common[@]}" --format=json > "$release_tmp/library-service.json"
+candidate=$(node --input-type=module -e 'import{readFileSync}from"node:fs";const s=JSON.parse(readFileSync(process.argv[1]));const t=s.status.traffic.find(t=>t.tag==="candidate");if(!t?.url)process.exit(1);process.stdout.write(t.url);' "$release_tmp/library-service.json")
 # No paid searches or private uploads during release verification.
 node deploy/smoke-release.mjs "$candidate"
 gcloud run services update-traffic "$GCP_SERVICE" "${common[@]}" --to-revisions "$revision=100"
-node deploy/smoke-aliases.mjs /tmp/library-web-env.json
+node deploy/smoke-aliases.mjs "$release_tmp/library-web-env.json"
 echo "Released $revision. Earlier revisions remain available for rollback."
