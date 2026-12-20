@@ -4,18 +4,27 @@ Discover real books by describing what you want to learn.
 
 AI Library Discover is an Angular SSR application that combines a curated book catalog with natural-language semantic search. Readers can browse books without signing in, then sign in to find relevant titles and give feedback on the recommendations. Results come from stored catalog records—not invented books or AI-generated reading lists.
 
-The current local development catalog contains **94 indexed books**, spanning programming, design patterns, AI, clean code, software architecture and entrepreneurship. A fresh installation starts with an empty database; the included CSV files let you reproduce that catalog.
+The deployed staging demo contains **94 indexed books**, spanning programming, design patterns, AI, clean code, software architecture and entrepreneurship. A fresh installation starts with an empty database; the included CSV files let you reproduce that catalog.
+
+## Live demo
+
+**[Open AI Library Discover](https://book-discovery-staging-bqgoeb6y7q-rj.a.run.app/)**
+
+Catalog browsing and book pages are public. AI discovery requires a provisioned reader account; CSV import is administrator-only. Public registration and password recovery are not implemented. This is a bounded portfolio demonstration, not an unrestricted public AI service.
+
+![Real semantic-search results in the deployed application. Account identifiers are hidden for the recording.](docs/images/discovery-preview.png)
 
 ## Features
 
 - **Server-rendered catalog and book pages:** titles, authors, descriptions, subjects, covers and official reading/publisher links.
 - **Natural-language discovery:** OpenAI embeddings and PostgreSQL/pgvector cosine retrieval over indexed book metadata.
 - **Relevance filtering:** up to five results, without padding the list with weak matches; a dedicated empty state when no close match is found.
-- **Protected reader access:** locally provisioned accounts, password hashing, cookie-based sessions and sign-out.
+- **Protected reader access:** operator-provisioned accounts, password hashing, cookie-based sessions and sign-out.
 - **Discovery allowance:** per-reader and shared daily quotas, rate/concurrency limits, and visible remaining allowance/reset time.
 - **Recommendation feedback:** “Helpful / Not a fit” votes linked to the reader's actual search results. Changing a vote updates it; feedback uses no AI calls or discoveries.
-- **CSV ingestion and explicit indexing:** validated imports, duplicate detection, optional metadata/cover updates, and bounded embedding jobs.
+- **Administrator CSV ingestion:** validated preview, duplicate detection, durable import jobs, bounded automatic indexing, progress and explicit retry. CLI tools also support catalog maintenance and explicit indexing.
 - **Local Docker workflow:** one web container and a persistent PostgreSQL database, with an optional catalog-only mode that requires no AI key.
+- **CI-gated GCP delivery:** Terraform-managed infrastructure, separate IAM identities, keyless GitHub authentication, candidate smoke checks and automatic image-only application releases.
 
 Commercial books are catalog entries linking to official sources, not free downloads. Free-to-read titles link to their reading sources. Covers are referenced by external URLs and can depend on third-party availability.
 
@@ -23,7 +32,8 @@ Commercial books are catalog entries linking to official sources, not free downl
 
 ```text
 Catalog maintenance
-CSV -> validate/import metadata -> explicit embedding job -> PostgreSQL + pgvector
+Admin CSV -> validate/preview -> confirm import -> durable queue
+          -> bounded indexing worker -> PostgreSQL + pgvector
 
 Reader discovery
 Sign in -> describe a learning goal -> embed the query
@@ -34,6 +44,8 @@ Sign in -> describe a learning goal -> embed the query
 The default embedding model is `text-embedding-3-small`, using 1,536-dimensional vectors. Search embeds the request and retrieves existing records; there is no chat-generation or reranking model in the current book discovery flow. Similarity is a ranking signal, **not a confidence percentage**.
 
 Importing metadata does not make provider calls. Indexing sends book metadata to OpenAI; eligible searches send the reader's request. Feedback is stored for analysis, not automatic model training or immediate ranking changes.
+
+CLI imports and indexing remain available for controlled local maintenance. Queued cloud indexing runs through a scheduled worker, independently of web requests.
 
 ## Technology
 
@@ -46,7 +58,8 @@ Importing metadata does not make provider calls. Indexing sends book metadata to
 | Authentication | scrypt password hashes and server-backed opaque sessions |
 | Local runtime | Node.js 22, npm and Docker Compose |
 | Verification | Node test runner, Angular/Vitest and Playwright |
-| Cloud target | Cloud Run and Cloud SQL; expanded AI features remain local |
+| Cloud runtime | Cloud Run web service and jobs, Cloud SQL and Artifact Registry |
+| Infrastructure and delivery | Terraform, GitHub Actions and Workload Identity Federation |
 
 ## Prerequisites
 
@@ -228,9 +241,9 @@ A visible catalog record is not necessarily searchable: it needs a ready embeddi
 
 These files are ignored by Git and excluded from the image build context. Keys stay server-side; never put them in frontend code or commit private configuration. Consult the [GitHub publication check](docs/GITHUB-PUBLICATION-CHECK.md) before publishing.
 
-Default web discovery limits are **10 calls per reader per UTC day** and **50 globally**, with additional minute and concurrency limits. Change `AI_READER_DAILY_LIMIT` / `AI_GLOBAL_DAILY_LIMIT` in `.env.web`, then regenerate the container configuration. Allowance is reserved before a provider call; provider failures are not refunded. Web quotas do not cover manual indexing, CLI searches or all infrastructure costs.
+Default web discovery limits are **10 calls per reader per UTC day** and **50 globally**, with additional minute and concurrency limits. For local development, change `AI_READER_DAILY_LIMIT` / `AI_GLOBAL_DAILY_LIMIT` in `.env.web`, then regenerate the container configuration. Cloud runtime limits are managed through reviewed Terraform changes. Allowance is reserved before a provider call; provider failures are not refunded. Web quotas do not cover manual indexing, CLI searches or all infrastructure costs.
 
-Sessions use HttpOnly, SameSite=Strict cookies, CSRF protection and configured-Origin checks. Production HTTPS adds Secure cookies. Reader accounts are locally provisioned; public self-registration and password recovery are not implemented.
+Sessions use HttpOnly, SameSite=Strict cookies, CSRF protection and configured-Origin checks. Production HTTPS adds Secure cookies. Reader accounts are operator-provisioned; public self-registration and password recovery are not implemented.
 
 Nonempty successful searches store the query and returned books for feedback. Search history expires after 30 days, with startup/hourly/request-driven cleanup; votes are deleted with their search history. Do not enter confidential information in search requests. See the [feedback guide](docs/RECOMMENDATION-FEEDBACK.md) for exact retention behavior.
 
@@ -302,22 +315,21 @@ Additional scripts under [tests/manual/](tests/manual/) cover layout, quota and 
 | [db/](db/) | SQL migrations, CSV import, embedding jobs and local setup helpers |
 | [data/](data/) | Curated catalog CSVs and provenance |
 | [tests/](tests/) | Unit, integration, end-to-end and manual checks |
-| [deploy/](deploy/) | Local configuration and placeholder cloud deployment templates |
+| [deploy/](deploy/) | Image-release workflow commands, runtime host handling and smoke checks |
+| [infra/](infra/) | Terraform roots, scoped IAM, remote-state setup and infrastructure operations |
 | [docs/](docs/) | Architecture, implementation notes and operational guides |
 
 ## Deployment status and next steps
 
-The optional [administrator import workflow](docs/ADMIN-IMPORT.md) adds CSV preview,
-duplicate-safe imports, a durable automatic-indexing queue and restricted worker.
-The [CI-gated deployment guide](docs/GCP-AUTO-DEPLOY.md) describes the implemented
-main-branch release pipeline and the one-time GitHub/GCP configuration required to
-activate it. Adding the workflow alone does not deploy or provision cloud access.
+The staging deployment serves the 94-book catalog with authenticated semantic search, recommendation feedback and the protected [administrator import workflow](docs/ADMIN-IMPORT.md). Imports use a durable queue and a scheduled, separately privileged indexing worker.
 
-The expanded catalog, protected AI search and feedback are implemented locally. The previously deployed GCP staging catalog remains separate, with the original seven books and AI search disabled; the 94-book catalog and reader/feedback migrations have not been released there.
+The [application CI workflow](.github/workflows/ci.yml) checks tests, types, production builds, browser behavior and the container image. After main passes, it releases that verified image through keyless GCP authentication, executes the migration job, updates the worker and verifies a no-traffic web candidate before promoting traffic. See the [deployment guide](docs/GCP-AUTO-DEPLOY.md) for release and rollback boundaries.
 
-Cloud templates contain placeholders, not deployable credentials. Use the [deployment runbook](docs/BOOK-DEPLOYMENT.md) and [human GCP guide](docs/GCP-DEPLOYMENT-HUMAN-GUIDE.md) to prepare identities, migrations, Secret Manager configuration and HTTPS deliberately. Local setup helpers are for the Compose database, not staging.
+[Terraform](infra/README.md) owns resource configuration, IAM, identities, secret references, limits and scheduling. Application releases update images and traffic without rewriting those settings. The [infrastructure workflow](.github/workflows/infrastructure.yml) validates PRs without cloud credentials, automatically plans on protected main, and requires approval before applying infrastructure changes. No-change plans skip apply.
 
-Planned work includes clearer pending/failed indexing visibility, reader provisioning/recovery, evidence-based retrieval improvements, and a reviewed cloud release with monitoring, backups and rollback checks. Reranking/Jev and an independent labeled relevance dataset are deferred; the current relevance smoke checks are not a benchmark.
+Private inputs, credentials, state and full plans are not committed or published as public CI artifacts. A fresh clone still requires its own authorized GCP configuration and secret values; local setup helpers target the Compose database, not staging.
+
+Remaining work includes reader provisioning/recovery improvements, migration version tracking, monitoring alerts and restore exercises, plus independent human-labeled relevance evaluation. Reranking/Jev remains deferred; the current relevance regression probes are not an independent benchmark.
 
 Legacy event functionality remains in the source for migration history. Local Compose enables `BOOK_ONLY=true`, blocking legacy routes/APIs; it is not part of the book discovery product.
 
@@ -332,4 +344,4 @@ Legacy event functionality remains in the source for migration history. Local Co
 - [Search relevance correction](docs/SEARCH-RELEVANCE-FIX.md)
 - [Recommendation feedback](docs/RECOMMENDATION-FEEDBACK.md)
 
-Some linked sprint documents retain historical milestone notes; the setup flow and feature summary above describe the current local implementation.
+Some linked sprint documents retain historical milestone notes; the setup flow and deployment summary above describe the current local and staging implementation.
